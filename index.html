@@ -62,10 +62,10 @@ fieldset{border:0;padding:0;margin:0}legend,.lab{padding:0;margin-bottom:6px;dis
  <div class="sign" role="img" aria-label="Bingo"></div>
  <h1>Pegue sua cartela e boa sorte!</h1>
  <div class="acts"><button class="go" id="go-setup">Montar partida</button><button class="go" id="go-join" style="background:#fff;box-shadow:0 5px 0 #9aa7c4">Sou jogador</button><button id="resume" hidden>Continuar a partida anterior</button></div>
- <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 2.2</p>
+ <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 2.3</p>
 </main>
 <main id="lobby" hidden>
- <div class="l"><div class="sign" role="img" aria-label="Bingo"></div><h2 id="linfo"></h2><p id="lrule"></p><div class="plays" id="lplay"></div><div class="acts"><button class="go" id="start">Começar o sorteio</button><button id="lback">Mudar a partida</button></div><p class="by">Desenvolvimento: Sidnei de Almeida · Versão 2.2</p></div>
+ <div class="l"><div class="sign" role="img" aria-label="Bingo"></div><h2 id="linfo"></h2><p id="lrule"></p><div class="plays" id="lplay"></div><div class="acts"><button class="go" id="start">Começar o sorteio</button><button id="lback">Mudar a partida</button></div><p class="by">Desenvolvimento: Sidnei de Almeida · Versão 2.3</p></div>
  <div id="lqr"><h2>Leia com o celular e pegue sua cartela</h2><div id="lqrc"></div><p class="code"></p></div>
 </main>
 <dialog id="d-setup">
@@ -142,14 +142,14 @@ dialog h2{font-size:34px;margin-bottom:12px}dialog form,dialog .col{display:grid
   <div><h2>Leia e pegue sua cartela</h2></div>
   <div><button id="qr" aria-label="Ampliar o QR Code"></button><p class="code" id="code" style="margin-top:8px"></p></div>
   <div><p id="lastlab" style="margin-bottom:6px">Últimas sorteadas</p><div id="last"></div></div>
-  <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 2.2</p>
+  <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 2.3</p>
  </section>
  <section id="stage"><canvas id="globe" role="img" aria-label="Globo de bingo com bolinhas girando"></canvas><div id="ball" hidden></div></section>
  <section id="right"><p class="big" id="say" aria-live="polite"></p><p id="joke"></p><p id="count"></p><div id="board"></div><div id="winners"></div><div class="plays" id="plays"></div></section>
  <nav id="bar">
   <button class="go" id="draw">Girar o globo</button>
   <select id="auto" aria-label="Ritmo do sorteio"><option value="0">Sorteio manual</option><option value="6">Automático, 6 s</option><option value="10">Automático, 10 s</option><option value="15">Automático, 15 s</option></select>
-  <button id="again">Repetir</button><button id="voice"></button>
+  <button id="again">Repetir</button><button id="voice"></button><button id="jk"></button>
   <span class="sp"></span>
   <button id="check">Conferir BINGO</button><button id="full">Tela cheia</button><button id="menu">Partida</button>
  </nav>
@@ -159,7 +159,7 @@ dialog h2{font-size:34px;margin-bottom:12px}dialog form,dialog .col{display:grid
  <label><span class="lab">Código que aparece na cartela</span><input id="cid" maxlength="4" autocomplete="off" autocapitalize="characters" style="font-size:28px;text-transform:uppercase"></label>
  <label><span class="lab">Nome do jogador (opcional)</span><input id="cname" maxlength="30" autocomplete="off"></label>
  <button class="go">Conferir</button></form><p id="cmsg" role="alert" style="margin:12px 0"></p><div class="mini" id="cmini"></div><button data-x style="margin-top:14px">Voltar ao jogo</button></dialog>
-<dialog id="d-menu"><h2>Partida</h2><div class="col"><p class="lab" style="margin:0">Cor do fundo</p><div class="sw" data-sw="m"></div><button id="jk"></button><button id="same">Recomeçar com as mesmas cartelas</button><button id="new">Montar outra partida</button><button data-x style="background:var(--soft);color:var(--ink)">Voltar ao jogo</button></div></dialog>
+<dialog id="d-menu"><h2>Partida</h2><div class="col"><p class="lab" style="margin:0">Cor do fundo</p><div class="sw" data-sw="m"></div><button id="same">Recomeçar com as mesmas cartelas</button><button id="new">Montar outra partida</button><button data-x style="background:var(--soft);color:var(--ink)">Voltar ao jogo</button></div></dialog>
 <div id="toast" role="status" hidden></div>
 <div id="win" hidden><p class="big" id="wt">BINGO!</p><p id="wn"></p><button class="go" id="wx">Continuar</button></div>
 <canvas id="conf" hidden></canvas>
@@ -195,7 +195,7 @@ dialog h2{font-size:34px;margin-bottom:12px}dialog form,dialog .col{display:grid
  <div id="pb" hidden role="status"><p class="big">BINGO!</p><p id="pbt"></p></div>
  <p id="ptip" aria-live="polite"></p><p id="prank"></p>
  <footer><button id="clr">Limpar marcas</button><button id="swap">Trocar cartela</button><button id="out">Sair do jogo</button></footer>
- <p class="by" style="text-align:center">Desenvolvimento: Sidnei de Almeida · Versão 2.2</p>
+ <p class="by" style="text-align:center">Desenvolvimento: Sidnei de Almeida · Versão 2.3</p>
 </main>
 
 <main id="bye" hidden>
@@ -204,7 +204,7 @@ dialog h2{font-size:34px;margin-bottom:12px}dialog form,dialog .col{display:grid
  <p id="byet"></p>
  <p>Para entrar de novo, leia o QR Code que está na TV. Você recebe uma cartela nova.</p>
  <button id="back">Saí sem querer, voltar à minha cartela</button>
- <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 2.2</p>
+ <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 2.3</p>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
@@ -658,7 +658,7 @@ function jokeFor(i){if(!jokesOn)return'';if(cur.i===i)return cur.t;const x=IT[i]
 function narrate(i){const x=IT[i],m=G.c.mode,j=jokeFor(i),p=m==='n'?[['Número '+x.t+'!','pt-BR']]:m==='p'?[[x.pt+'!','pt-BR'],[x.pt+'.','pt-BR']]:[[x.en+'!','en-US'],[x.en+'.','en-US'],...(m==='b'?[[x.pt+'.','pt-BR']]:[])];
  if(m==='n'&&x.t.length===2&&!(j&&j===JOKES[i]))p.push([[...x.t].join(', ')+'.','pt-BR']);
  if(j)for(const q of j.split(/(?<=\?) /))p.push([q,'pt-BR']);speak(p)}
-$('jk').onclick=()=>{jokesOn=!jokesOn;store.set('jokes',jokesOn);cur.i=-1;jkLabel();paint()};
+$('jk').onclick=()=>{jokesOn=!jokesOn;store.set('jokes',jokesOn);cur.i=-1;jkLabel();if(!jokesOn&&!busy)synth?.cancel();if(!busy)paint()};
 const jkLabel=()=>$('jk').textContent=jokesOn?'Piadinhas ligadas':'Piadinhas desligadas';jkLabel();
 function draw(){if(busy||!G||G.drawn.length>=IT.length)return;clearTimeout(timer);busy=true;spin=1;$('ball').hidden=true;$('draw').disabled=true;$('joke').textContent='';$('say').textContent=jokesOn?oneOf(SUSP):'Girando o globo...';$('say').classList.add('sus');$('stage').classList.add('sus');synth?.cancel();
  const D=calm?.8:3.4;tone(90,0,.05,.01);suspense(D);
