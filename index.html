@@ -61,11 +61,11 @@ fieldset{border:0;padding:0;margin:0}legend,.lab{padding:0;margin-bottom:6px;dis
 <main id="home" hidden>
  <div class="sign" role="img" aria-label="Bingo"></div>
  <h1>Pegue sua cartela e boa sorte!</h1>
- <div class="acts"><button class="go" id="go-setup">Montar partida</button><button class="go" id="go-join" style="background:#fff;box-shadow:0 5px 0 #9aa7c4">Sou jogador</button><button id="resume" hidden>Continuar a partida anterior</button></div>
- <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 2.3</p>
+ <div class="acts"><button class="go" id="go-setup">Montar partida</button><button class="go" id="go-join" style="background:#fff;box-shadow:0 5px 0 #9aa7c4">Sou jogador</button><button data-help>Como jogar</button><button id="resume" hidden>Continuar a partida anterior</button></div>
+ <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 2.4</p>
 </main>
 <main id="lobby" hidden>
- <div class="l"><div class="sign" role="img" aria-label="Bingo"></div><h2 id="linfo"></h2><p id="lrule"></p><div class="plays" id="lplay"></div><div class="acts"><button class="go" id="start">Começar o sorteio</button><button id="lback">Mudar a partida</button></div><p class="by">Desenvolvimento: Sidnei de Almeida · Versão 2.3</p></div>
+ <div class="l"><div class="sign" role="img" aria-label="Bingo"></div><h2 id="linfo"></h2><p id="lrule"></p><div class="plays" id="lplay"></div><div class="acts"><button class="go" id="start">Começar o sorteio</button><button data-help>Como jogar</button><button id="lback">Mudar a partida</button></div><p class="by">Desenvolvimento: Sidnei de Almeida · Versão 2.4</p></div>
  <div id="lqr"><h2>Leia com o celular e pegue sua cartela</h2><div id="lqrc"></div><p class="code"></p></div>
 </main>
 <dialog id="d-setup">
@@ -142,7 +142,7 @@ dialog h2{font-size:34px;margin-bottom:12px}dialog form,dialog .col{display:grid
   <div><h2>Leia e pegue sua cartela</h2></div>
   <div><button id="qr" aria-label="Ampliar o QR Code"></button><p class="code" id="code" style="margin-top:8px"></p></div>
   <div><p id="lastlab" style="margin-bottom:6px">Últimas sorteadas</p><div id="last"></div></div>
-  <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 2.3</p>
+  <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 2.4</p>
  </section>
  <section id="stage"><canvas id="globe" role="img" aria-label="Globo de bingo com bolinhas girando"></canvas><div id="ball" hidden></div></section>
  <section id="right"><p class="big" id="say" aria-live="polite"></p><p id="joke"></p><p id="count"></p><div id="board"></div><div id="winners"></div><div class="plays" id="plays"></div></section>
@@ -154,6 +154,29 @@ dialog h2{font-size:34px;margin-bottom:12px}dialog form,dialog .col{display:grid
   <button id="check">Conferir BINGO</button><button id="full">Tela cheia</button><button id="menu">Partida</button>
  </nav>
 </main>
+<style>
+#d-help{width:min(1080px,95vw);height:min(700px,92vh);height:min(700px,92dvh);padding:0;overflow:hidden}#d-help[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#d-help header,#d-help footer{display:flex;gap:10px;align-items:center;padding:14px 18px}#d-help header button{flex:1;background:var(--soft);color:var(--ink)}#d-help header button[aria-pressed=true]{background:var(--bg);color:#fff}
+#d-help footer{justify-content:space-between}#d-help footer button{min-width:112px}#d-help #hx{flex:none;min-width:0}
+#hs{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}#hs::-webkit-scrollbar{display:none}
+#hs section{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:26px;padding:4px 26px}
+#hs h2{font-size:clamp(28px,3.4vw,46px);margin-bottom:12px}#hs p,#hs li{font-size:clamp(17px,1.5vw,21px)}#hs ol,#hs ul{margin:0;padding-left:1.3em;display:grid;gap:8px}#hs p+p{margin-top:10px}
+.art{align-self:stretch;min-height:250px;border-radius:20px;background:radial-gradient(circle,var(--bg),var(--night));container-type:inline-size;display:grid;align-items:center;color:#fff}
+.ai{font-size:2.7cqw;display:flex;align-items:center;justify-content:center;gap:1.2em;padding:1.2em .8em}.ai.wrap{flex-wrap:wrap;gap:1.4em 2.4em}
+.tvm{width:21em;aspect-ratio:1.65;background:var(--deep);border:.6em solid #11162a;border-radius:1em;box-shadow:0 1em 1.6em #0006;display:flex;align-items:center;justify-content:center;gap:1em;padding:.8em}
+.phm{width:11.5em;min-height:19em;background:var(--deep);border:.55em solid #11162a;border-radius:1.8em;box-shadow:0 1em 1.6em #0006;padding:.9em .7em;display:flex;flex-direction:column;gap:.6em;justify-content:center;text-align:center}
+.art .bb{width:var(--w,4em);flex:none;font-size:1em}.art .bb .b{font-size:calc(var(--w,4em)*.4)}
+.art .gl{position:relative;width:9em;aspect-ratio:1;border-radius:50%;border:.35em solid var(--sun);background:radial-gradient(circle at 35% 30%,#ff8a86,#a01430);flex:none}.art .gl .bb{position:absolute;--w:2.3em}
+.gr{display:grid;grid-template-columns:repeat(5,1fr);gap:.18em;background:#fff;border-radius:.7em;padding:.4em;width:100%}.gr i{font:900 .82em/1 Nunito,sans-serif;aspect-ratio:1;display:grid;place-items:center;border-radius:.4em;background:var(--soft);color:var(--ink)}.gr i.on{background:var(--sun)}
+.gr i.tap{background:var(--sun);animation:tap 1.3s infinite}@keyframes tap{0%,100%{box-shadow:0 0 0 0 #ff5b3a}50%{box-shadow:0 0 0 .45em #ff5b3a;transform:scale(1.15)}}
+.way{width:11.5em;text-align:center;font-weight:900}.way .gr{margin-bottom:.4em}
+.fq{width:9.4em;aspect-ratio:1;background:#fff;border-radius:.6em;padding:.6em;flex:none}.fq svg{display:block;width:100%}
+.pill{background:var(--sun);color:var(--ink);border-radius:.7em;padding:.45em .8em;font-weight:900}.fld{background:#fff;color:var(--ink);border-radius:.6em;padding:.5em .7em;text-align:left}
+.rk{display:grid;gap:.45em;text-align:left;font-size:1.25em}.rk b{color:var(--sun)}
+.kv{display:grid;gap:.7em;width:100%;max-width:34em;font-size:clamp(14px,1.25vw,18px)}.kv div{display:grid;grid-template-columns:11.5em minmax(0,1fr);gap:.9em;align-items:center}.kv span{background:var(--deep);border:1px solid #ffffff55;border-radius:.6em;padding:.45em .6em;text-align:center;font-weight:900}
+@media(max-width:760px){#hs section{display:flex;flex-direction:column;align-items:stretch;gap:14px;padding:0 16px 14px}#hs section>div{flex:none}#hs section .art{order:1}.art{min-height:0;align-self:stretch}.ai{font-size:4.3cqw}.ai:has(.tvm):has(.phm){font-size:2.8cqw}.ai.wrap{gap:1em 1.4em}.phm{min-height:0;padding-block:1.4em}.way{width:9.5em}.kv{font-size:14px}.kv div{grid-template-columns:9.5em minmax(0,1fr)}#d-help header,#d-help footer{padding:10px 12px}}
+</style>
+<dialog id="d-help" aria-label="Como jogar"><header><button data-r="j">Quem joga</button><button data-r="c">Quem comanda</button><button id="hx">Fechar</button></header><div id="hs" tabindex="0"></div><footer><button id="hp">Voltar</button><span id="hn" aria-live="polite"></span><button id="hf2" class="go" style="font-size:20px;padding:12px 20px">Próximo</button></footer></dialog>
 <dialog id="d-qr"><div id="bigqr"></div><p id="bigcode" class="code"></p><button data-x style="margin-top:12px">Fechar</button></dialog>
 <dialog id="d-check"><h2>Conferir cartela</h2><form id="cf">
  <label><span class="lab">Código que aparece na cartela</span><input id="cid" maxlength="4" autocomplete="off" autocapitalize="characters" style="font-size:28px;text-transform:uppercase"></label>
@@ -187,7 +210,7 @@ dialog h2{font-size:34px;margin-bottom:12px}dialog form,dialog .col{display:grid
 </style>
 <main id="hello" hidden>
  <div class="sign" role="img" aria-label="Bingo"></div>
- <form id="hf"><label class="lab" for="hname" style="margin:0;font-size:22px">Qual é o seu nome?</label><input id="hname" maxlength="18" autocomplete="given-name" placeholder="Ex.: Maria"><p style="font-size:15px">Ele aparece na TV para todo mundo ver. Use só o primeiro nome ou um apelido.</p><p class="err" id="herr" role="alert"></p><button class="go">Entrar no jogo</button></form>
+ <form id="hf"><label class="lab" for="hname" style="margin:0;font-size:22px">Qual é o seu nome?</label><input id="hname" maxlength="18" autocomplete="given-name" placeholder="Ex.: Maria"><p style="font-size:15px">Ele aparece na TV para todo mundo ver. Use só o primeiro nome ou um apelido.</p><p class="err" id="herr" role="alert"></p><button class="go">Entrar no jogo</button><button type="button" data-help style="background:var(--soft);color:var(--ink)">Como jogar</button></form>
 </main>
 <main id="phone" hidden>
  <header><div><h1>Minha cartela</h1><p id="pinfo"></p><button id="pnet"></button></div><p id="pid">Código<b></b></p></header>
@@ -195,7 +218,7 @@ dialog h2{font-size:34px;margin-bottom:12px}dialog form,dialog .col{display:grid
  <div id="pb" hidden role="status"><p class="big">BINGO!</p><p id="pbt"></p></div>
  <p id="ptip" aria-live="polite"></p><p id="prank"></p>
  <footer><button id="clr">Limpar marcas</button><button id="swap">Trocar cartela</button><button id="out">Sair do jogo</button></footer>
- <p class="by" style="text-align:center">Desenvolvimento: Sidnei de Almeida · Versão 2.3</p>
+ <p class="by" style="text-align:center">Desenvolvimento: Sidnei de Almeida · Versão 2.4</p>
 </main>
 
 <main id="bye" hidden>
@@ -204,7 +227,7 @@ dialog h2{font-size:34px;margin-bottom:12px}dialog form,dialog .col{display:grid
  <p id="byet"></p>
  <p>Para entrar de novo, leia o QR Code que está na TV. Você recebe uma cartela nova.</p>
  <button id="back">Saí sem querer, voltar à minha cartela</button>
- <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 2.3</p>
+ <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 2.4</p>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
@@ -791,6 +814,33 @@ twice($('swap'),'Trocar mesmo?',()=>{const prev=P.id;P.id=newId();P.m=[];keep();
 const BYE=['A cartela vai descansar. Você também pode!','O globo já está com saudade!','Leve o abraço, deixe a louça lavada!','A sorte mandou avisar que volta logo!'];
 twice($('out'),'Toque de novo para sair',()=>{store.set(P.key,{id:P.id,m:P.m,r:P.r,out:1});send({k:'bye',id:P.id});const n=net;net=null;setTimeout(()=>hang(n),1200);try{wl?.release()}catch{}try{history.replaceState(null,'',location.pathname+location.search)}catch{}$('byet').textContent=oneOf(BYE);show('bye');scrollTo(0,0)});
 $('back').onclick=()=>{try{history.replaceState(null,'','#jogo-'+full(P.c))}catch{}enter()};
+
+/* ---------- como jogar: telinhas ilustradas ---------- */
+const bl=(n,i,w,st='')=>`<div class="bb" style="--w:${w}em;${st}">${ballHTML(i,n)}</div>`;
+const EX=[3,17,31,46,62,8,22,35,51,66,10,25,0,54,70,12,28,40,57,73,15,30,44,60,75];
+const gr=(on,tap)=>`<div class="gr">${EX.map((n,i)=>`<i class="${i===tap?'tap':on(i)||i===12?'on':''}">${n||'★'}</i>`).join('')}</div>`;
+const glob=`<div class="gl">${[[7,1,1],[33,3.6,.4],[48,6,2],[12,.9,3.9],[60,3.4,3.2],[25,5.8,4.7],[71,2.4,5.9],[4,4.4,6]].map(([n,x,y],i)=>bl(n,i,2.3,`left:${x}em;top:${y}em`)).join('')}</div>`;
+const fq=(()=>{const r=rng('desenho');let d='';for(let y=0;y<17;y++)for(let x=0;x<17;x++)if(!((x<6&&(y<6||y>10))||(x>10&&y<6))&&r()<.5)d+=`M${x} ${y}h1v1h-1z`;const e=(x,y)=>`<path fill="none" stroke="#101a35" d="M${x+.5} ${y+.5}h4v4h-4z"/><path d="M${x+1.7} ${y+1.7}h1.6v1.6h-1.6z"/>`;return`<div class="fq"><svg viewBox="0 0 17 17" fill="#101a35"><path d="${d}"/>${e(0,0)+e(12,0)+e(0,12)}</svg></div>`})();
+const kv=a=>`<div class="kv">${a.map(([k,v])=>`<div><span>${k}</span>${v}</div>`).join('')}</div>`;
+const HELP=[
+['j','O que é o bingo',`<div class="tvm">${glob}${bl(22,0,6)}</div><div class="phm"><b>Minha cartela</b>${gr(i=>[1,6,18].includes(i))}</div>`,'<p>O globo na TV sorteia números ou palavras, um de cada vez.</p><p>Cada pessoa tem no celular uma cartela diferente. Quem completar primeiro ganha!</p>'],
+['j','Entre pelo QR Code',`<div class="tvm">${fq}<b>Leia e pegue<br>sua cartela</b></div><div class="phm"><b>Qual é o seu nome?</b><div class="fld">Maria</div><div class="pill">Entrar no jogo</div></div>`,'<ol><li>Abra a câmera do celular e aponte para o QR Code da TV.</li><li>Toque no link que aparecer.</li><li>Escreva o seu nome e toque em <b>Entrar no jogo</b>.</li></ol><p style="margin-top:10px">Não precisa instalar nada.</p>'],
+['j','Marque o que sair',`${bl(22,1,8)}<div class="phm"><b>Última que saiu: 22</b>${gr(i=>[1,18].includes(i),6)}</div>`,'<p>Saiu na TV e está na sua cartela? <b>Toque na casa</b> para marcar.</p><p>Se você tocar em um que ainda não saiu, o jogo não marca. Marcou errado? Toque de novo para tirar.</p>'],
+['j','Como se ganha',[['Linha deitada',i=>i>4&&i<10],['Linha em pé',i=>i%5===3],['Diagonal',i=>i%6===0],['Cartela cheia',()=>1]].map(([t,f])=>`<div class="way">${gr(f)}${t}</div>`).join(''),'<p>Antes de começar, quem comanda escolhe o que vale: <b>uma linha</b>, a <b>cartela cheia</b>, ou primeiro a linha e depois a cheia.</p><p>Na cartela 5×5, a casa do meio é livre e já conta como marcada.</p>'],
+['j','BINGO!',`<div class="phm"><div class="pill" style="font:400 1.7em/1 'Lilita One',Impact,sans-serif">BINGO!</div><b>1º lugar em linha!</b></div><div class="tvm"><div class="rk"><div><b>1º</b> Maria</div><div><b>2º</b> João</div><div><b>3º</b> Lia</div></div></div>`,'<p>Completou? O celular dá <b>BINGO sozinho</b>, a TV confere e mostra o seu nome e a sua colocação.</p><p>O jogo continua, para saber quem fica em 2º, 3º e assim por diante.</p>'],
+['j','Botões do celular',kv([['Trocar cartela','Pega outra. Só antes de marcar a primeira casa.'],['Limpar marcas','Desmarca tudo.'],['Seu nome','Toque nele para corrigir.'],['Sair do jogo','Para voltar, leia o QR Code de novo.'],['Código','As 4 letras no alto da cartela.']]),'<p>Se aparecer <b>sem ligação com a TV</b>, continue jogando normalmente.</p><p>Quando completar, grite <b>BINGO</b> e diga o código da sua cartela, para conferirem na TV.</p>'],
+['c','Monte a partida',`<div class="tvm" style="flex-direction:column;align-items:stretch;gap:.55em"><b>Montar a partida</b><div class="fld">Números de 1 a 75</div><div class="fld">Cartela 5×5, 24 casas</div><div class="fld">Ganha: uma linha</div><div class="pill" style="text-align:center">Criar partida</div></div>`,'<ol><li>Abra o bingo no computador e espelhe a tela na TV.</li><li>Clique em <b>Montar partida</b>.</li><li>Escolha números ou palavras, o tamanho da cartela, o que vale para ganhar e a cor do fundo.</li></ol><p style="margin-top:10px">Quem comanda também pode jogar pelo celular.</p>'],
+['c','Comande o sorteio',kv([['Começar o sorteio','Quando os nomes já estiverem na tela.'],['Girar o globo','Sorteia. A barra de espaço também serve.'],['Automático','Sorteia sozinho no ritmo que você escolher.'],['Repetir','Fala de novo o que saiu.'],['Conferir BINGO','Para quem estiver sem ligação: digite o código.']]),'<p>Os nomes aparecem na TV conforme o pessoal entra. Quem estiver a uma casa de ganhar fica em amarelo.</p><p>O <b>som</b> e as <b>piadinhas</b> ligam e desligam separados, na barra de baixo.</p>'],
+['c','Jogar outra vez',`<div class="tvm" style="flex-direction:column;align-items:stretch;gap:.7em;text-align:center"><b>Partida</b><div class="fld" style="text-align:center">Recomeçar com as mesmas cartelas</div><div class="fld" style="text-align:center">Montar outra partida</div></div>${bl(7,3,5)}`,'<p>No botão <b>Partida</b>, você recomeça com as mesmas cartelas ou monta uma nova. Os celulares conectados mudam sozinhos.</p><p>Deixe o bingo aberto no computador até o fim: é ele que confere quem ganhou.</p>']];
+$('hs').innerHTML=HELP.map(([,h,a,t])=>`<section><div class="art"><div class="ai${h==='Como se ganha'?' wrap':''}">${a}</div></div><div><h2>${h}</h2>${t}</div></section>`).join('');
+let hi2=0;const hGo=(i,smooth=true)=>{hi2=Math.max(0,Math.min(HELP.length-1,i));$('hs').scrollTo({left:hi2*$('hs').clientWidth,behavior:smooth&&!calm?'smooth':'instant'});hUI()};
+function hUI(){const r=HELP[hi2][0],g=HELP.filter(x=>x[0]===r),k=g.indexOf(HELP[hi2]);$('hn').textContent=`${k+1} de ${g.length}`;$('hp').style.visibility=hi2?'':'hidden';$('hf2').textContent=k===g.length-1?'Entendi!':'Próximo';document.querySelectorAll('#d-help [data-r]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===r))}
+let hT;$('hs').onscroll=()=>{clearTimeout(hT);hT=setTimeout(()=>{hi2=Math.round($('hs').scrollLeft/$('hs').clientWidth)||0;hUI()},90)};
+addEventListener('resize',()=>{if($('d-help').open)hGo(hi2,false)});
+document.querySelectorAll('[data-help]').forEach(b=>b.onclick=()=>{$('d-help').showModal();document.querySelectorAll('#hs section').forEach(e=>e.scrollTop=0);hGo(0,false)});
+document.querySelectorAll('#d-help [data-r]').forEach(b=>b.onclick=()=>hGo(HELP.findIndex(x=>x[0]===b.dataset.r),false));
+$('hp').onclick=()=>hGo(hi2-1);$('hx').onclick=()=>$('d-help').close();$('hf2').onclick=()=>$('hf2').textContent==='Entendi!'?$('d-help').close():hGo(hi2+1);
+$('d-help').addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();hGo(hi2+d)}});
 
 /* ---------- entrada ---------- */
 function route(){document.querySelectorAll('dialog[open]').forEach(d=>d.close());const h=location.hash;if(h.startsWith('#jogo-')){const c=decode(h);if(c)return paintColor(c.color), openPhone(c);openHome();$('d-join').showModal();$('jerr').textContent='Este link de partida está incompleto. Leia o QR Code de novo.'}else openHome()}
