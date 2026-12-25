@@ -62,10 +62,10 @@ fieldset{border:0;padding:0;margin:0}legend,.lab{padding:0;margin-bottom:6px;dis
  <div class="sign" role="img" aria-label="Bingo"></div>
  <h1>Pegue sua cartela e boa sorte!</h1>
  <div class="acts"><button class="go" id="go-setup">Montar partida</button><button class="go" id="go-join" style="background:#fff;box-shadow:0 5px 0 #9aa7c4">Sou jogador</button><button data-help>Como jogar</button><button id="resume" hidden>Continuar a partida anterior</button></div>
- <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 2.5</p>
+ <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 2.6</p>
 </main>
 <main id="lobby" hidden>
- <div class="l"><div class="sign" role="img" aria-label="Bingo"></div><h2 id="linfo"></h2><p id="lrule"></p><div class="plays" id="lplay"></div><div class="acts"><button class="go" id="start">Começar o sorteio</button><button data-help>Como jogar</button><button id="lback">Mudar a partida</button></div><p class="by">Desenvolvimento: Sidnei de Almeida · Versão 2.5</p></div>
+ <div class="l"><div class="sign" role="img" aria-label="Bingo"></div><h2 id="linfo"></h2><p id="lrule"></p><div class="plays" id="lplay"></div><div class="acts"><button class="go" id="start">Começar o sorteio</button><button data-help>Como jogar</button><button id="lback">Mudar a partida</button></div><p class="by">Desenvolvimento: Sidnei de Almeida · Versão 2.6</p></div>
  <div id="lqr"><h2>Leia com o celular e pegue sua cartela</h2><div id="lqrc"></div><p class="code"></p></div>
 </main>
 <dialog id="d-setup">
@@ -103,7 +103,7 @@ fieldset{border:0;padding:0;margin:0}legend,.lab{padding:0;margin-bottom:6px;dis
 #ball .b span{max-width:64cqw;overflow-wrap:normal}
 #ball.pop{animation:pop 1.1s ease-out}
 @keyframes pop{0%{transform:translateY(-62%) scale(.14) rotate(-540deg)}45%{transform:translateY(0) scale(.5,.44) rotate(-120deg)}62%{transform:translateY(-22%) scale(1.15)}80%{transform:translateY(0) scale(1.06,.94)}100%{transform:none}}
-#right{display:flex;flex-direction:column;gap:10px;background:var(--deep);border-radius:22px;padding:16px;overflow:auto;box-shadow:inset 0 0 0 3px #ffd12e88}
+#right{display:flex;flex-direction:column;gap:10px;background:var(--deep);border-radius:22px;padding:16px;overflow:hidden auto;scrollbar-width:thin;scrollbar-color:#ffffff55 transparent;box-shadow:inset 0 0 0 3px #ffd12e88}
 #say{font-size:clamp(24px,2.7vw,54px);min-height:1.15em;display:flex;align-items:center}
 #joke{font-size:clamp(17px,1.5vw,32px);line-height:1.25;min-height:2.5em;color:var(--sun)}#joke.pop{animation:jk .6s cubic-bezier(.2,1.6,.4,1)}@keyframes jk{0%{transform:scale(.6) rotate(-4deg);opacity:0}}
 #board{flex:1;display:grid;gap:clamp(3px,.35vw,7px);grid-template-columns:repeat(10,minmax(0,1fr))}
@@ -114,7 +114,7 @@ fieldset{border:0;padding:0;margin:0}legend,.lab{padding:0;margin-bottom:6px;dis
 #board i.now{background:#fff;outline:4px solid var(--sun);animation:now .8s infinite alternate}
 @keyframes now{to{outline-color:#fff;transform:scale(1.07)}}
 #stage.sus canvas{animation:shake .16s infinite}@keyframes shake{25%{transform:translate(3px,-2px)}75%{transform:translate(-3px,2px)}}
-#say.sus{animation:beat .35s infinite alternate;transform-origin:left}
+#say.sus{animation:sus .35s infinite alternate;transform-origin:left}@keyframes sus{from{transform:scale(.93)}to{transform:scale(.99) rotate(-1deg)}}
 #draw:not(:disabled){animation:call 1.6s infinite}@keyframes call{50%{box-shadow:0 5px 0 #c98f00,0 0 26px 6px #ffe27a}}
 .plays{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:clamp(14px,1.05vw,21px)}#lobby .plays{justify-content:center;font-size:clamp(16px,1.35vw,26px)}
 .plays p{flex-basis:100%;margin:0}.plays span{background:#ffffff24;border-radius:99px;padding:3px 12px;animation:jk .5s cubic-bezier(.2,1.6,.4,1)}.plays span.off{opacity:.45}.plays span.one{background:var(--sun);color:var(--ink)}
@@ -122,6 +122,7 @@ fieldset{border:0;padding:0;margin:0}legend,.lab{padding:0;margin-bottom:6px;dis
 #toast{position:fixed;left:50%;top:5vh;translate:-50% 0;z-index:5;background:var(--sun);color:var(--ink);border-radius:22px;padding:16px 34px;font:400 clamp(26px,3.6vw,64px)/1.1 "Lilita One",Impact,sans-serif;text-align:center;box-shadow:0 12px 50px #000a;animation:jk .6s cubic-bezier(.2,1.6,.4,1);max-width:92vw}
 #bar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 #bar select{width:auto;border:0}#bar .sp{flex:1}
+@media(min-width:901px) and (max-height:740px){#right{gap:5px;padding:10px 14px}#say{font-size:26px}#joke{font-size:15px;line-height:1.2;min-height:2.4em}#board{gap:3px}#board i,#board.w i{font-size:13px;line-height:1}#winners{font-size:14px;gap:1px}.plays{font-size:13px;gap:4px}.plays span{padding:1px 9px}}
 @media(max-width:900px){#tv{height:auto;grid-template:auto/minmax(0,1fr) minmax(0,2fr)}#stage{height:460px}#right,#bar{grid-column:1/-1}#board{min-height:260px}#board i{min-height:34px}#bar{order:-1}}
 @media(max-width:520px){#tv{grid-template-columns:minmax(0,1fr)}#side{order:3}}
 dialog{border:0;border-radius:24px;padding:26px;color:var(--ink);background:#fff;width:min(560px,92vw);max-height:92vh}
@@ -142,7 +143,7 @@ dialog h2{font-size:34px;margin-bottom:12px}dialog form,dialog .col{display:grid
   <div><h2>Leia e pegue sua cartela</h2></div>
   <div><button id="qr" aria-label="Ampliar o QR Code"></button><p class="code" id="code" style="margin-top:8px"></p></div>
   <div><p id="lastlab" style="margin-bottom:6px">Últimas sorteadas</p><div id="last"></div></div>
-  <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 2.5</p>
+  <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 2.6</p>
  </section>
  <section id="stage"><canvas id="globe" role="img" aria-label="Globo de bingo com bolinhas girando"></canvas><div id="ball" hidden></div></section>
  <section id="right"><p class="big" id="say" aria-live="polite"></p><p id="joke"></p><p id="count"></p><div id="board"></div><div id="winners"></div><div class="plays" id="plays"></div></section>
@@ -218,7 +219,7 @@ dialog h2{font-size:34px;margin-bottom:12px}dialog form,dialog .col{display:grid
  <div id="pb" hidden role="status"><p class="big">BINGO!</p><p id="pbt"></p></div>
  <p id="ptip" aria-live="polite"></p><p id="prank"></p>
  <footer><button id="clr">Limpar marcas</button><button id="swap">Trocar cartela</button><button id="out">Sair do jogo</button></footer>
- <p class="by" style="text-align:center">Desenvolvimento: Sidnei de Almeida · Versão 2.5</p>
+ <p class="by" style="text-align:center">Desenvolvimento: Sidnei de Almeida · Versão 2.6</p>
 </main>
 
 <main id="bye" hidden>
@@ -227,7 +228,7 @@ dialog h2{font-size:34px;margin-bottom:12px}dialog form,dialog .col{display:grid
  <p id="byet"></p>
  <p>Para entrar de novo, leia o QR Code que está na TV. Você recebe uma cartela nova.</p>
  <button id="back">Saí sem querer, voltar à minha cartela</button>
- <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 2.5</p>
+ <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 2.6</p>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
@@ -545,7 +546,7 @@ function score({n,k},has){const on=k.map(v=>v<0||has(v)),R=[...Array(n).keys()];
 // quantas casas faltam para a linha (l) ou para a cartela cheia (c)
 function need({n,k},has,kind){const off=k.map(v=>v<0||has(v)?0:1),R=[...Array(n).keys()],sum=f=>R.reduce((a,i)=>a+off[f(i)],0);
  return kind==='c'?off.reduce((a,b)=>a+b,0):Math.min(...R.map(r=>sum(i=>r*n+i)),...R.map(r=>sum(i=>i*n+r)),sum(i=>i*n+i),sum(i=>i*n+n-1-i))}
-const fit=(t,a)=>t.length<4?a:Math.min(a*.5,a*2.5/Math.max(...t.split(/[ -]/).map(w=>w.length)));
+const fit=(t,a)=>t.length<3?a:t.length<4?a*.7:Math.min(a*.5,a*2.5/Math.max(...t.split(/[ -]/).map(w=>w.length)));
 const ballHTML=(i,t,s)=>`<div class="b" style="--c:${COL[i%5]}${s?';font-size:'+s:''}"><span>${esc(t)}</span></div>`;
 
 /* ---------- cor do fundo ---------- */
