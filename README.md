@@ -5,3 +5,5 @@ Jogo de bingo para grupos: o globo animado fica na TV e cada jogador pega a pró
 Jogar: https://sidneial1969.github.io/bingo/
 
 Desenvolvimento: Sidnei de Almeida
+
+mqtt.min.js: MQTT.js 5.18.1 (licença MIT), usado para ligar os celulares à TV.

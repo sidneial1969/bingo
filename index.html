@@ -62,10 +62,10 @@ fieldset{border:0;padding:0;margin:0}legend,.lab{padding:0;margin-bottom:6px;dis
  <div class="sign" role="img" aria-label="Bingo"></div>
  <h1>Pegue sua cartela e boa sorte!</h1>
  <div class="acts"><button class="go" id="go-setup">Montar partida</button><button class="go" id="go-join" style="background:#fff;box-shadow:0 5px 0 #9aa7c4">Sou jogador</button><button id="resume" hidden>Continuar a partida anterior</button></div>
- <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 1.4</p>
+ <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 2.0</p>
 </main>
 <main id="lobby" hidden>
- <div class="l"><div class="sign" role="img" aria-label="Bingo"></div><h2 id="linfo"></h2><p id="lrule"></p><div class="acts"><button class="go" id="start">Começar o sorteio</button><button id="lback">Mudar a partida</button></div><p class="by">Desenvolvimento: Sidnei de Almeida · Versão 1.4</p></div>
+ <div class="l"><div class="sign" role="img" aria-label="Bingo"></div><h2 id="linfo"></h2><p id="lrule"></p><div class="plays" id="lplay"></div><div class="acts"><button class="go" id="start">Começar o sorteio</button><button id="lback">Mudar a partida</button></div><p class="by">Desenvolvimento: Sidnei de Almeida · Versão 2.0</p></div>
  <div id="lqr"><h2>Leia com o celular e pegue sua cartela</h2><div id="lqrc"></div><p class="code"></p></div>
 </main>
 <dialog id="d-setup">
@@ -116,6 +116,10 @@ fieldset{border:0;padding:0;margin:0}legend,.lab{padding:0;margin-bottom:6px;dis
 #stage.sus canvas{animation:shake .16s infinite}@keyframes shake{25%{transform:translate(3px,-2px)}75%{transform:translate(-3px,2px)}}
 #say.sus{animation:beat .35s infinite alternate;transform-origin:left}
 #draw:not(:disabled){animation:call 1.6s infinite}@keyframes call{50%{box-shadow:0 5px 0 #c98f00,0 0 26px 6px #ffe27a}}
+.plays{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:clamp(14px,1.05vw,21px)}#lobby .plays{justify-content:center;font-size:clamp(16px,1.35vw,26px)}
+.plays p{flex-basis:100%;margin:0}.plays span{background:#ffffff24;border-radius:99px;padding:3px 12px;animation:jk .5s cubic-bezier(.2,1.6,.4,1)}.plays span.off{opacity:.45}.plays span.one{background:var(--sun);color:var(--ink)}
+#winners{display:grid;gap:4px;font-size:clamp(15px,1.25vw,26px)}#winners b{color:var(--sun)}
+#toast{position:fixed;left:50%;top:5vh;translate:-50% 0;z-index:5;background:var(--sun);color:var(--ink);border-radius:22px;padding:16px 34px;font:400 clamp(26px,3.6vw,64px)/1.1 "Lilita One",Impact,sans-serif;text-align:center;box-shadow:0 12px 50px #000a;animation:jk .6s cubic-bezier(.2,1.6,.4,1);max-width:92vw}
 #bar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 #bar select{width:auto;border:0}#bar .sp{flex:1}
 @media(max-width:900px){#tv{height:auto;grid-template:auto/minmax(0,1fr) minmax(0,2fr)}#stage{height:460px}#right,#bar{grid-column:1/-1}#board{min-height:260px}#board i{min-height:34px}#bar{order:-1}}
@@ -138,10 +142,10 @@ dialog h2{font-size:34px;margin-bottom:12px}dialog form,dialog .col{display:grid
   <div><h2>Leia e pegue sua cartela</h2></div>
   <div><button id="qr" aria-label="Ampliar o QR Code"></button><p class="code" id="code" style="margin-top:8px"></p></div>
   <div><p id="lastlab" style="margin-bottom:6px">Últimas sorteadas</p><div id="last"></div></div>
-  <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 1.4</p>
+  <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 2.0</p>
  </section>
  <section id="stage"><canvas id="globe" role="img" aria-label="Globo de bingo com bolinhas girando"></canvas><div id="ball" hidden></div></section>
- <section id="right"><p class="big" id="say" aria-live="polite"></p><p id="joke"></p><p id="count"></p><div id="board"></div><p id="winners"></p></section>
+ <section id="right"><p class="big" id="say" aria-live="polite"></p><p id="joke"></p><p id="count"></p><div id="board"></div><div id="winners"></div><div class="plays" id="plays"></div></section>
  <nav id="bar">
   <button class="go" id="draw">Girar o globo</button>
   <select id="auto" aria-label="Ritmo do sorteio"><option value="0">Sorteio manual</option><option value="6">Automático, 6 s</option><option value="10">Automático, 10 s</option><option value="15">Automático, 15 s</option></select>
@@ -156,6 +160,7 @@ dialog h2{font-size:34px;margin-bottom:12px}dialog form,dialog .col{display:grid
  <label><span class="lab">Nome do jogador (opcional)</span><input id="cname" maxlength="30" autocomplete="off"></label>
  <button class="go">Conferir</button></form><p id="cmsg" role="alert" style="margin:12px 0"></p><div class="mini" id="cmini"></div><button data-x style="margin-top:14px">Voltar ao jogo</button></dialog>
 <dialog id="d-menu"><h2>Partida</h2><div class="col"><p class="lab" style="margin:0">Cor do fundo</p><div class="sw" data-sw="m"></div><button id="jk"></button><button id="same">Recomeçar com as mesmas cartelas</button><button id="new">Montar outra partida</button><button data-x style="background:var(--soft);color:var(--ink)">Voltar ao jogo</button></div></dialog>
+<div id="toast" role="status" hidden></div>
 <div id="win" hidden><p class="big" id="wt">BINGO!</p><p id="wn"></p><button class="go" id="wx">Continuar</button></div>
 <canvas id="conf" hidden></canvas>
 
@@ -163,7 +168,7 @@ dialog h2{font-size:34px;margin-bottom:12px}dialog form,dialog .col{display:grid
 #phone{max-width:560px;margin:auto;min-height:100%;padding:16px 14px 28px;display:flex;flex-direction:column;gap:14px}
 #phone header{display:flex;justify-content:space-between;align-items:center;gap:12px}
 #phone h1{font-size:32px}
-#pid{background:var(--sun);color:var(--ink);border-radius:12px;padding:6px 12px;text-align:center;font-size:14px;line-height:1.15}#pid b{display:block;font:400 30px/1 "Lilita One",Impact,sans-serif;letter-spacing:.06em}
+#pid{flex:none;background:var(--sun);color:var(--ink);border-radius:12px;padding:6px 12px;text-align:center;font-size:14px;line-height:1.15}#pid b{display:block;font:400 30px/1 "Lilita One",Impact,sans-serif;letter-spacing:.06em}
 #grid{display:grid;gap:7px;background:#fff;border-radius:20px;padding:10px}
 #grid button{position:relative;aspect-ratio:1;padding:2px;border-radius:12px;background:var(--soft);color:var(--ink);font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:1.05;touch-action:manipulation;overflow:hidden}
 #grid button::before{content:"";position:absolute;inset:6%;border-radius:50%;background:var(--sun);transform:scale(0);transition:transform .25s cubic-bezier(.2,1.6,.4,1)}
@@ -173,13 +178,24 @@ dialog h2{font-size:34px;margin-bottom:12px}dialog form,dialog .col{display:grid
 #bye{min-height:100%;display:grid;align-content:center;justify-items:center;gap:22px;padding:24px 18px;text-align:center}
 #bye h1{font-size:clamp(34px,10vw,56px)}#bye>p{max-width:32ch}#bye .sign{width:min(92vw,520px)}
 </style>
+<style>
+#hello{min-height:100%;display:grid;align-content:center;justify-items:center;gap:22px;padding:24px 18px;text-align:center}#hello .sign{width:min(92vw,480px)}
+#hello form{background:#fff;color:var(--ink);border-radius:24px;padding:22px;display:grid;gap:14px;width:min(100%,420px);text-align:left}#hello input{font-size:22px}
+#pnet{background:none;padding:0;min-height:32px;text-align:left;font-size:15px}#pnet::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:#ffb3a8;margin-right:7px}#pnet.on::before{background:#4be38a}
+#prank{font-size:15px}#prank b{color:var(--sun)}
+#grid button.no{animation:nono .35s}@keyframes nono{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+</style>
+<main id="hello" hidden>
+ <div class="sign" role="img" aria-label="Bingo"></div>
+ <form id="hf"><label class="lab" for="hname" style="margin:0;font-size:22px">Qual é o seu nome?</label><input id="hname" maxlength="18" autocomplete="given-name" placeholder="Ex.: Maria"><p style="font-size:15px">Ele aparece na TV para todo mundo ver. Use só o primeiro nome ou um apelido.</p><p class="err" id="herr" role="alert"></p><button class="go">Entrar no jogo</button></form>
+</main>
 <main id="phone" hidden>
- <header><div><h1>Minha cartela</h1><p id="pinfo"></p></div><p id="pid">Código<b></b></p></header>
+ <header><div><h1>Minha cartela</h1><p id="pinfo"></p><button id="pnet"></button></div><p id="pid">Código<b></b></p></header>
  <div id="grid"></div>
  <div id="pb" hidden role="status"><p class="big">BINGO!</p><p id="pbt"></p></div>
- <p id="ptip">Quando sair na TV, toque na casa para marcar. Tocou errado? Toque de novo.</p>
+ <p id="ptip" aria-live="polite"></p><p id="prank"></p>
  <footer><button id="clr">Limpar marcas</button><button id="swap">Trocar cartela</button><button id="out">Sair do jogo</button></footer>
- <p class="by" style="text-align:center">Desenvolvimento: Sidnei de Almeida · Versão 1.4</p>
+ <p class="by" style="text-align:center">Desenvolvimento: Sidnei de Almeida · Versão 2.0</p>
 </main>
 
 <main id="bye" hidden>
@@ -188,10 +204,11 @@ dialog h2{font-size:34px;margin-bottom:12px}dialog form,dialog .col{display:grid
  <p id="byet"></p>
  <p>Para entrar de novo, leia o QR Code que está na TV. Você recebe uma cartela nova.</p>
  <button id="back">Saí sem querer, voltar à minha cartela</button>
- <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 1.4</p>
+ <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 2.0</p>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="mqtt.min.js"></script>
 <script>
 {
 // Endereço usado no QR Code. Hospedado fora do Claude, usa o próprio endereço da página.
@@ -488,19 +505,23 @@ function rng(s){let h=1779033703^s.length;for(const c of s){h=Math.imul(h^c.char
 const shuffle=(a,r)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const decks=new Map(),oneOf=a=>{let d=decks.get(a);if(!d?.length)decks.set(a,d=shuffle(a,Math.random));return d.pop()};
 const secure=()=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296;
-const newId=()=>Array.from({length:4},()=>AB[Math.floor(secure()*AB.length)]).join('');
+const newId=(n=4)=>Array.from({length:n},()=>AB[Math.floor(secure()*AB.length)]).join('');
 const encode=c=>[c.mode,c.val,c.pool,c.cells,c.rule,c.seed].join('-');
 const full=c=>encode(c)+'-'+c.color;
-function decode(s){const m=/^([npeb])-([a-z]+|\d+)-(\d+)-(9|16|24)-([lca])-([a-z0-9]{4})(?:-([0-9a-f]{6}))?$/.exec(String(s).trim().toLowerCase().replace(/^.*#/,'').replace(/^jogo-/,''));
+function decode(s){const m=/^([npeb])-([a-z]+|\d+)-(\d+)-(9|16|24)-([lca])-([a-z0-9]{4,6})(?:-([0-9a-f]{6}))?$/.exec(String(s).trim().toLowerCase().replace(/^.*#/,'').replace(/^jogo-/,''));
  if(!m)return null;const c={mode:m[1],val:m[2],pool:+m[3],cells:+m[4],rule:m[5],seed:m[6],color:m[7]||'1450b8'};
  if(c.pool<c.cells||c.pool>100||(c.mode==='n'?+c.val!==c.pool:!Object.hasOwn(THEMES,c.val)||c.pool>36))return null;return c}
 // itens da partida: {t: texto na cartela, pt, en}
 function items(c){if(c.mode==='n')return Array.from({length:c.pool},(_,i)=>({t:String(i+1)}));
  return shuffle(THEMES[c.val][1],rng(c.seed+c.val)).slice(0,c.pool).map(([pt,en])=>({t:c.mode==='p'?pt:en,pt,en}))}
+const kinds=c=>c.rule==='a'?['l','c']:[c.rule],KN={l:'Linha',c:'Cartela cheia'};
 function card(c,id){const n=c.cells===24?5:Math.sqrt(c.cells);let k=shuffle([...Array(c.pool).keys()],rng(c.seed+id)).slice(0,c.cells);
  if(c.mode==='n'){k.sort((a,b)=>a-b);if(n===5)k.splice(12,0,-1);const o=[];k.forEach((v,i)=>o[(i%n)*n+Math.floor(i/n)]=v);k=o}else if(n===5)k.splice(12,0,-1);return{n,k}}
 function score({n,k},has){const on=k.map(v=>v<0||has(v)),R=[...Array(n).keys()];
  return{on,full:on.every(Boolean),line:R.some(r=>R.every(i=>on[r*n+i]))||R.some(r=>R.every(i=>on[i*n+r]))||R.every(i=>on[i*n+i])||R.every(i=>on[i*n+n-1-i])}}
+// quantas casas faltam para a linha (l) ou para a cartela cheia (c)
+function need({n,k},has,kind){const off=k.map(v=>v<0||has(v)?0:1),R=[...Array(n).keys()],sum=f=>R.reduce((a,i)=>a+off[f(i)],0);
+ return kind==='c'?off.reduce((a,b)=>a+b,0):Math.min(...R.map(r=>sum(i=>r*n+i)),...R.map(r=>sum(i=>i*n+r)),sum(i=>i*n+i),sum(i=>i*n+n-1-i))}
 const fit=(t,a)=>t.length<4?a:Math.min(a*.5,a*2.5/Math.max(...t.split(/[ -]/).map(w=>w.length)));
 const ballHTML=(i,t,s)=>`<div class="b" style="--c:${COL[i%5]}${s?';font-size:'+s:''}"><span>${esc(t)}</span></div>`;
 
@@ -537,11 +558,62 @@ $('setup').addEventListener('change',e=>{const t=e.target;if(t.type==='radio'){p
 $('setup').addEventListener('submit',e=>{e.preventDefault();const num=pick.mode==='n',pool=Math.floor(+$(num?'max':'pool').value),cells=+pick.cells,top=num?100:36;
  if(!(pool>=cells+3&&pool<=top)){$('serr').textContent=`Para essa cartela, escolha de ${cells+3} a ${top} ${num?'números':'palavras'} no sorteio.`;return}
  pick.pool=$('pool').value;pick.max=$('max').value;pick.color=color;store.set('pick',pick);
- G={c:{mode:pick.mode,val:num?String(pool):pick.theme,pool,cells,rule:pick.rule,seed:newId().toLowerCase(),color},drawn:[],wins:[],phase:pick.rule==='c'?'c':'l'};save();$('d-setup').close();openLobby()});
+ const was=net;net=null;PQ=[];G=newGame({mode:pick.mode,val:num?String(pool):pick.theme,pool,cells,rule:pick.rule,seed:newId(6).toLowerCase(),color});save();$('d-setup').close();openLobby();retire(was,full(G.c))});
 $('setup').noValidate=true;
 $('join').addEventListener('submit',e=>{e.preventDefault();const c=decode($('jc').value);if(!c){$('jerr').textContent='Código não encontrado. Confira as letras e os traços na TV.';return}$('d-join').close();openPhone(c)});
 document.querySelectorAll('.sign').forEach(e=>{let h='<div class="in">'+[...'BINGO'].map((l,i)=>ballHTML(i,l).replace('style="',`style="animation-delay:${i*.18}s;`)).join('')+'</div>';for(let i=0;i<32;i++){const t=i/32*2*Math.PI,q=x=>Math.sign(x)*Math.abs(x)**.93;h+=`<u style="left:${50+48.3*q(Math.cos(t))}%;top:${50+45.8*q(Math.sin(t))}%;animation-delay:${i%2?-.45:0}s"></u>`}e.innerHTML=h});
 $('go-setup').onclick=()=>$('d-setup').showModal();$('go-join').onclick=()=>$('d-join').showModal();
+
+/* ---------- ligação TV <-> celulares ----------
+   Usa dois servidores públicos de mensagens ao mesmo tempo (se um cair, o outro segue).
+   Tudo vai criptografado com uma chave tirada do código da partida: só quem tem o QR Code lê. */
+const BROKERS=self.BINGO_BROKERS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+const enc=new TextEncoder(),b64=u=>btoa(String.fromCharCode(...u)),un64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+let net=null;const isUp=()=>!!net?.cl.some(x=>x.connected);
+async function keysOf(c){const raw=await crypto.subtle.importKey('raw',enc.encode('bingo:'+encode(c)),'PBKDF2',false,['deriveBits']),b=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode('sala-bingo-tv'),iterations:150000},raw,384));
+ return{key:await crypto.subtle.importKey('raw',b.slice(0,32),'AES-GCM',false,['encrypt','decrypt']),room:'bingotv/'+[...b.slice(32)].map(x=>x.toString(16).padStart(2,'0')).join('')}}
+async function connect(c,host,on){hang(net);const my=net={c,host,cl:[]};on.up();if(!self.mqtt||!crypto.subtle)return;
+ try{Object.assign(my,await keysOf(c))}catch{return}if(net!==my)return;
+ for(const u of BROKERS)try{const x=mqtt.connect(u,{clientId:'bingo_'+newId(12),clean:true,keepalive:25,reconnectPeriod:3000,connectTimeout:9000});my.cl.push(x);
+  x.on('connect',()=>{x.subscribe(my.room+(host?'/j':'/h'),()=>net===my&&on.up(true))});x.on('close',()=>net===my&&on.up());x.on('error',()=>{});
+  x.on('message',async(t,p)=>{try{const d=un64(p.toString()),o=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},my.key,d.slice(12))));if(net===my)on.msg(o)}catch{}})}catch{}}
+async function send(o,n=net){if(!n?.key||!n.cl.some(x=>x.connected))return;try{const iv=crypto.getRandomValues(new Uint8Array(12)),d=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},n.key,enc.encode(JSON.stringify(o)))),u=new Uint8Array(12+d.length);u.set(iv);u.set(d,12);const m=b64(u);
+ for(const x of n.cl)if(x.connected)x.publish(n.room+(n.host?'/h':'/j'),m)}catch{}}
+function hang(n){if(n)for(const x of n.cl)x.end(true);if(net===n)net=null}
+const cleanName=t=>String(t??'').replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,18),okId=i=>typeof i==='string'&&i.length===4&&[...i].every(c=>AB.includes(c));
+addEventListener('visibilitychange',()=>{if(!document.hidden)net?.cl.forEach(x=>{if(!x.connected&&!x.disconnecting)try{x.reconnect()}catch{}})});
+
+/* ---------- lado da TV: quem entrou, quem fez bingo ---------- */
+const seen={};let stT=0,PQ=[],revealAt=0,partyUntil=0,winT=0;
+const newGame=c=>({c,drawn:[],wins:[],players:{},r:newId(6)});
+function hostNet(){if(net?.host&&encode(net.c)===encode(G.c)){push();return}connect(G.c,true,{up:ok=>{paintPlayers();if(ok)send({k:'who'});push()},msg:fromPlayer})}
+function push(){if(net?.host&&G)send({k:'st',t:stT=Math.max(stT+1,Date.now()),r:G.r,d:G.drawn,w:G.wins.map(({id,k})=>({id,k,name:nameOf(id)}))})}
+setInterval(()=>{if(net?.host){push();paintPlayers()}},5000);
+const alive=id=>Date.now()-(seen[id]||0)<21000;
+function nameOf(id){const w=G.players[id]?.name||G.wins.find(w=>w.id===id)?.name||'Cartela '+id;return Object.entries(G.players).some(([i,p])=>i!==id&&p.name===w)?`${w} (${id})`:w}
+function fromPlayer(o){if(!G||!okId(o.id))return;
+ if(o.k==='bye'){delete seen[o.id];if(!G.wins.some(w=>w.id===o.id))delete G.players[o.id];save();paintPlayers();return}
+ const name=cleanName(o.name)||'Cartela '+o.id,old=G.players[o.id];if(!old&&Object.keys(G.players).length>=300)return;
+ if(okId(o.prev)&&o.prev!==o.id&&!G.wins.some(w=>w.id===o.prev)){delete G.players[o.prev];delete seen[o.prev]}
+ seen[o.id]=Date.now();if(old?.name!==name){G.players[o.id]={name};save();if(!old&&!$('lobby').hidden){tone(660,0,.12);tone(990,.09,.2)}paintPlayers();push()}
+ if(o.k==='bingo'&&o.r===G.r){if(claim(o.id,name).got.length)paint();push()}}
+// confere a cartela com o que já saiu e, se valeu, põe na classificação
+function claim(id,name){const k=card(G.c,id),has=v=>G.drawn.includes(v),got=kinds(G.c).filter(x=>need(k,has,x)===0&&!G.wins.some(w=>w.id===id&&w.k===x));
+ for(const x of got){G.wins.push({id,name,k:x,n:G.drawn.length});PQ.push({id,k:x,place:G.wins.filter(w=>w.k===x).length})}
+ if(got.length)save();return{k,got,s:score(k,has)}}
+function paintPlayers(){if(!G)return;const ids=Object.keys(G.players),on=ids.filter(alive).length,kind=valid(),has=v=>G.drawn.includes(v);
+ const head=!isUp()?'Sem ligação com os celulares. O jogo funciona igual: confira pelo código da cartela.':ids.length?`${on} ${on===1?'jogador online':'jogadores online'}`:'Esperando os jogadores entrarem...';
+ for(const[el,max]of[['lplay',40],['plays',18]]){const h=`<p>${head}</p>`+ids.slice(0,max).map(i=>{const one=G.drawn.length&&!G.wins.some(w=>w.id===i&&w.k===kind)&&need(card(G.c,i),has,kind)===1;return`<span class="${alive(i)?'':'off '}${one?'one':''}">${esc(nameOf(i))}${one?', por uma!':''}</span>`}).join('')+(ids.length>max?`<span>+${ids.length-max}</span>`:'');if($(el).dataset.h!==h){$(el).dataset.h=h;$(el).innerHTML=h}}}
+// comemorações em fila, sem atropelar a bolinha que está saindo
+const partying=()=>PQ.length>0||Date.now()<partyUntil||!$('win').hidden;
+setInterval(()=>{if(!PQ.length||busy||$('tv').hidden||!$('win').hidden||document.querySelector('dialog[open]')||Date.now()<Math.max(partyUntil,revealAt+2600))return;
+ const a=PQ.shift(),what=a.k==='l'?'fez uma linha':'fechou a cartela';[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i*.14,.3,.16));
+ if(a.place===1){$('wn').textContent=`${nameOf(a.id)} ${what} em 1º lugar!`+(G.c.rule==='a'&&a.k==='l'?' Agora vale a cartela cheia.':'');$('win').hidden=false;confetti();speak([[`Bingo! ${nameOf(a.id)} ${what} em primeiro lugar! Parabéns!`,'pt-BR'],...(jokesOn?[[oneOf(YEAH),'pt-BR']]:[])]);clearTimeout(winT);winT=setTimeout(closeWin,9000);return}
+ const all=[a];while(PQ[0]?.k===a.k&&PQ[0].place>1)all.push(PQ.shift());const t=all.map(x=>`${x.place}º ${nameOf(x.id)}`).join(', ');
+ $('toast').textContent=`BINGO! ${t}`;$('toast').hidden=false;partyUntil=Date.now()+4500;setTimeout(()=>$('toast').hidden=true,4400);speak([[`Bingo! ${all.map(x=>`${nameOf(x.id)}, ${x.place}º lugar`).join('. ')}!`,'pt-BR']])},400);
+function closeWin(){clearTimeout(winT);$('win').hidden=true;$('conf').hidden=true;if(G&&!busy&&!$('tv').hidden)schedule()}
+// partida nova: avisa os celulares da anterior, que mudam sozinhos
+function retire(n,next){if(!n)return;if(n.host)for(const t of[0,1500,3500])setTimeout(()=>send({k:'next',c:next},n),t);setTimeout(()=>{for(const x of n.cl)x.end(true)},n.host?5000:0)}
 
 /* ---------- tela da TV ---------- */
 let G=null,IT=[],busy=false,timer=0,spin=0;
@@ -559,21 +631,21 @@ $('mus').onclick=()=>{musOn=touched?!musOn:true;touched=true;store.set('music',m
 song.addEventListener('error',()=>{songOK=false;musLabel()});
 // o navegador só libera som depois do primeiro toque ou tecla
 for(const ev of['click','keydown'])addEventListener(ev,e=>{if(touched||e.target.id==='mus'||!opening())return;touched=true;music()});
-const show=id=>{for(const m of['home','lobby','tv','phone','bye'])$(m).hidden=m!==id;music()};
+const show=id=>{for(const m of['home','lobby','tv','phone','bye','hello'])$(m).hidden=m!==id;music();if(calm&&sk.width)sky()};
 function openHome(){stopAuto();show('home');const g=store.get('game');$('resume').hidden=!(g&&decode(encode(g.c)))}
-$('resume').onclick=()=>{G=store.get('game');G.c.color??=color;paintColor(G.c.color);G.drawn.length?openTV():openLobby()};
+$('resume').onclick=()=>{G=store.get('game');G.c.color??=color;G.players??={};G.r??=newId(6);G.wins=(G.wins||[]).filter(w=>w.id);paintColor(G.c.color);G.drawn.length?openTV():openLobby()};
 function qrSVG(t){try{const q=qrcode(0,'M');q.addData(t);q.make();const n=q.getModuleCount();let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x} ${y}h1v1h-1z`;return`<svg viewBox="-2 -2 ${n+4} ${n+4}" shape-rendering="crispEdges"><path fill="#fff" d="M-2-2h${n+4}v${n+4}h-${n+4}z"/><path fill="#000" d="${d}"/></svg>`}catch{return'O QR Code não carregou. Use o código abaixo.'}}
 function drawCode(){const code=full(G.c);$('qr').innerHTML=$('bigqr').innerHTML=$('lqrc').innerHTML=qrSVG(BASE+'#jogo-'+code);document.querySelectorAll('.code').forEach(e=>e.textContent='Código: '+encode(G.c))}
-function openLobby(){drawCode();show('lobby');const c=G.c;$('linfo').textContent=c.mode==='n'?`Números de 1 a ${c.pool}`:`${c.pool} palavras: ${THEMES[c.val][0]}`;$('lrule').textContent=(c.mode==='n'?'':MODES[c.mode]+'. ')+`Cartela com ${c.cells} casas. Ganha ${RULES[c.rule]}.`}
+function openLobby(){drawCode();show('lobby');const c=G.c;$('linfo').textContent=c.mode==='n'?`Números de 1 a ${c.pool}`:`${c.pool} palavras: ${THEMES[c.val][0]}`;$('lrule').textContent=(c.mode==='n'?'':MODES[c.mode]+'. ')+`Cartela com ${c.cells} casas. Ganha ${RULES[c.rule]}.`;hostNet();paintPlayers()}
 $('start').onclick=()=>{tone(523,0,.2);openTV();draw()};$('lback').onclick=()=>{openHome();$('d-setup').showModal()};
 function openTV(){cur.i=-1;IT=items(G.c);show('tv');drawCode();
- const w=G.c.mode!=='n';$('board').className=w?'w':'';$('last').className=w?'w':'';$('board').innerHTML=IT.map(x=>`<i>${esc(x.t)}</i>`).join('');fillGlobe();paint();size();}
-const label=()=>G.phase==='l'?'uma linha':'a cartela cheia';
+ const w=G.c.mode!=='n';$('board').className=w?'w':'';$('last').className=w?'w':'';$('board').innerHTML=IT.map(x=>`<i>${esc(x.t)}</i>`).join('');fillGlobe();paint();size();hostNet()}
+const valid=()=>G.c.rule==='a'?(G.wins.some(w=>w.k==='l')?'c':'l'):G.c.rule,label=()=>valid()==='l'?'uma linha':'a cartela cheia';
 function paint(){const d=G.drawn,l=d.at(-1),B=$('board').children;
  for(let i=0;i<B.length;i++)B[i].className=d.includes(i)?(i===l?'on now':'on'):'';
  $('count').textContent=`${d.length} de ${IT.length} sorteadas. Valendo ${label()}.`;
  $('last').innerHTML=d.slice(0,-1).slice(-(G.c.mode==='n'?6:4)).reverse().map(i=>G.c.mode==='n'?ballHTML(i,IT[i].t):`<div class="t">${esc(IT[i].t)}</div>`).join('');$('lastlab').hidden=d.length<2;
- $('winners').textContent=G.wins.length?'Ganhadores: '+G.wins.join(', '):'';
+ $('winners').innerHTML=kinds(G.c).map(k=>[k,G.wins.filter(w=>w.k===k)]).filter(x=>x[1].length).map(([k,w])=>`<div>${KN[k]}: ${w.slice(0,8).map((x,i)=>`<b>${i+1}º</b> ${esc(nameOf(x.id))}`).join(' ')}${w.length>8?` e mais ${w.length-8}`:''}</div>`).join('');paintPlayers();
  $('draw').disabled=busy||d.length>=IT.length;$('again').disabled=l==null;
  $('joke').textContent=l==null||busy?'':jokeFor(l);
  if(l==null){$('ball').hidden=true;$('say').textContent='Todo mundo com a cartela na mão?'}else if(!busy){$('ball').hidden=false;$('ball').innerHTML=ballHTML(l,IT[l].t,fit(IT[l].t,40)+'cqh');$('say').textContent=caption(l)}
@@ -590,9 +662,9 @@ $('jk').onclick=()=>{jokesOn=!jokesOn;store.set('jokes',jokesOn);cur.i=-1;jkLabe
 const jkLabel=()=>$('jk').textContent=jokesOn?'Piadinhas ligadas':'Piadinhas desligadas';jkLabel();
 function draw(){if(busy||!G||G.drawn.length>=IT.length)return;clearTimeout(timer);busy=true;spin=1;$('ball').hidden=true;$('draw').disabled=true;$('joke').textContent='';$('say').textContent=jokesOn?oneOf(SUSP):'Girando o globo...';$('say').classList.add('sus');$('stage').classList.add('sus');synth?.cancel();
  const D=calm?.8:3.4;tone(90,0,.05,.01);suspense(D);
- const g=G;setTimeout(()=>{busy=false;spin=0;$('say').classList.remove('sus');$('stage').classList.remove('sus');if(g!==G)return;const left=IT.map((_,i)=>i).filter(i=>!G.drawn.includes(i)),i=left[Math.floor(secure()*left.length)];G.drawn.push(i);save();dropBall(i);paint();
+ const g=G;setTimeout(()=>{busy=false;spin=0;$('say').classList.remove('sus');$('stage').classList.remove('sus');if(g!==G)return;const left=IT.map((_,i)=>i).filter(i=>!G.drawn.includes(i)),i=left[Math.floor(secure()*left.length)];G.drawn.push(i);save();revealAt=Date.now();push();dropBall(i);paint();
   const b=$('ball');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');$('joke').classList.remove('pop');void $('joke').offsetWidth;$('joke').classList.add('pop');reveal();burst=calm?0:1;setTimeout(()=>{if(g===G&&G.drawn.at(-1)===i&&!busy)narrate(i)},900);schedule()},D*1000)}
-let waited=0;function autoDraw(){if(synth?.speaking&&waited++<40)timer=setTimeout(autoDraw,300);else draw()} // espera a narração acabar
+let waited=0;function autoDraw(){if((synth?.speaking||partying())&&waited++<70)timer=setTimeout(autoDraw,300);else draw()} // espera a narração acabar
 function schedule(){clearTimeout(timer);waited=0;const s=+$('auto').value;if(s&&!document.querySelector('dialog[open]')&&$('win').hidden&&!$('tv').hidden&&G.drawn.length<IT.length)timer=setTimeout(autoDraw,s*1000)}
 function stopAuto(){clearTimeout(timer);$('auto').value='0'}
 $('draw').onclick=draw;$('auto').onchange=()=>{if(+$('auto').value&&!busy)draw();else if(!+$('auto').value)clearTimeout(timer)};
@@ -605,15 +677,15 @@ $('qr').onclick=()=>openD('d-qr');$('menu').onclick=()=>openD('d-menu');
 $('check').onclick=()=>{$('cf').reset();$('cmsg').textContent='';$('cmini').innerHTML='';openD('d-check');$('cid').focus()};
 document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('close',()=>{if(G&&!busy)schedule()}));
-$('same').onclick=()=>{cur.i=-1;G={c:G.c,drawn:[],wins:[],phase:G.c.rule==='c'?'c':'l'};stopAuto();save();fillGlobe();paint();$('d-menu').close()};
+$('same').onclick=()=>{cur.i=-1;G={...newGame(G.c),players:G.players};PQ=[];stopAuto();save();fillGlobe();paint();push();$('d-menu').close()};
 $('new').onclick=()=>{$('d-menu').close();stopAuto();openHome();$('d-setup').showModal()};
 $('cf').onsubmit=e=>{e.preventDefault();const id=$('cid').value.trim().toUpperCase();if(id.length!==4||[...id].some(c=>!AB.includes(c))){$('cmsg').textContent='O código tem 4 letras ou números, como aparece no alto da cartela.';$('cmini').innerHTML='';return}
- const k=card(G.c,id),s=score(k,v=>G.drawn.includes(v)),ok=G.phase==='l'?s.line:s.full;
+ const name=cleanName($('cname').value)||G.players[id]?.name||'Cartela '+id,{k,got,s}=claim(id,name);
  $('cmini').style.gridTemplateColumns=`repeat(${k.n},minmax(0,1fr))`;$('cmini').innerHTML=k.k.map((v,i)=>`<i class="${s.on[i]?'on':''}">${v<0?'Livre':esc(IT[v].t)}</i>`).join('');
- if(!ok){$('cmsg').textContent=`Ainda não. Falta completar ${label()}. As casas amarelas já saíram.`;tone(200,0,.4,.15,'sawtooth');speak([[jokesOn?oneOf(NOPE):'Ainda não foi dessa vez. O jogo continua!','pt-BR']]);return}
- const who=$('cname').value.trim()||'Cartela '+id,what=G.phase==='l'?'fez uma linha':'fechou a cartela';if(!G.wins.includes(who))G.wins.push(who);const next=G.c.rule==='a'&&G.phase==='l';if(next)G.phase='c';save();
- $('wn').textContent=`${who} ${what}!`+(next?' Agora vale a cartela cheia.':'');$('win').hidden=false;$('d-check').close();paint();[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i*.14,.3,.16));confetti();speak([[`Bingo! ${who} ${what}! Parabéns!`,'pt-BR'],...(jokesOn?[[oneOf(YEAH),'pt-BR']]:[])]);$('wx').focus()};
-$('wx').onclick=()=>{$('win').hidden=true;$('conf').hidden=true;schedule()};
+ if(got.length){$('d-check').close();paint();push();return}
+ const had=G.wins.filter(w=>w.id===id).map(w=>`${G.wins.filter(x=>x.k===w.k).indexOf(w)+1}º em ${KN[w.k].toLowerCase()}`);
+ $('cmsg').textContent=had.length?`Esta cartela já está na classificação: ${had.join(' e ')}.`:`Ainda não. Falta completar ${label()}. As casas amarelas já saíram.`;if(had.length)return;tone(200,0,.4,.15,'sawtooth');speak([[jokesOn?oneOf(NOPE):'Ainda não foi dessa vez. O jogo continua!','pt-BR']])};
+$('wx').onclick=closeWin;
 function confetti(){if(calm)return;const c=$('conf'),x=c.getContext('2d');c.hidden=false;c.width=innerWidth;c.height=innerHeight;const P=Array.from({length:150},(_,i)=>({x:Math.random()*c.width,y:-Math.random()*c.height,v:3+Math.random()*4,s:8+Math.random()*10,a:Math.random()*6,c:i%3?COL[i%5]:'#ffd12e'}));
  (function f(){if(c.hidden)return;x.clearRect(0,0,c.width,c.height);for(const p of P){p.y+=p.v;p.a+=.08;p.x+=Math.sin(p.a);if(p.y>c.height)p.y=-20;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()}requestAnimationFrame(f)})()}
 
@@ -645,7 +717,7 @@ const BEAT=.46152,FIRST=.209,arc=x=>4*x*(1-x),frac=x=>x-Math.floor(x);
 let bt=0,amp=.3,pulse=0,lastT=0,lastB=-1,floorCap=[];
 function dance(now){const dt=Math.min(.1,(now-lastT)/1000||0);lastT=now;const on=!song.paused&&song.volume>.02;
  amp+=((on?1:.3)-amp)*Math.min(1,dt*4);bt=on?(song.currentTime-FIRST)/BEAT+8:bt+dt/(BEAT*2); // sem música, balança devagar
- const n=Math.floor(bt),f=bt-n;pulse=(1-f)**2*amp;const m=['home','lobby','bye'].map($).find(e=>!e.hidden);if(!m)return;
+ const n=Math.floor(bt),f=bt-n;pulse=(1-f)**2*amp;const m=['home','lobby','bye','hello'].map($).find(e=>!e.hidden);if(!m)return;
  const sg=m.querySelector('.sign'),part=Math.floor(bt/8)%4,land=Math.max(0,1-f*5);
  if(n!==lastB){lastB=n;sg.dataset.b=n%8===7?2:n%2;const H=innerHeight;floorCap=[...m.querySelectorAll('.acts,.by,#back')].map(e=>e.getBoundingClientRect()).filter(r=>r.width).map(r=>[r.left,r.right,H-r.bottom])}
  sg.style.transform=`scale(${1+.03*pulse}) rotate(${.8*amp*Math.sin(Math.PI*bt/2)}deg)`;
@@ -663,7 +735,7 @@ function drip(w,h,U){const r=U*.62,N=Math.max(5,Math.floor(w/(r*2.7)));for(let i
 function ballOn(r,c,n){sx.fillStyle=c;sx.beginPath();sx.arc(0,0,r,0,7);sx.fill();sx.fillStyle='#0003';sx.beginPath();sx.arc(0,0,r,.3,2.4);sx.fill();sx.fillStyle='#fff';sx.beginPath();sx.arc(0,0,r*.6,0,7);sx.fill();sx.fillStyle='#101a35';sx.font=`${r*.75}px "Lilita One",Impact,sans-serif`;sx.fillText(n,0,r*.05);sx.fillStyle='#fffc';sx.beginPath();sx.ellipse(-r*.45,-r*.6,r*.2,r*.12,-.7,0,7);sx.fill()}
 function skySize(){sk.width=innerWidth;sk.height=innerHeight;if(calm)sky()}addEventListener('resize',skySize);
 function star(r){sx.beginPath();for(let i=0;i<10;i++){const q=i%2?r*.5:r,a=i*Math.PI/5-Math.PI/2;sx.lineTo(q*Math.cos(a),q*Math.sin(a))}sx.closePath()}
-function sky(){const busy2=!$('home').hidden||!$('lobby').hidden,go=busy2?.4+amp*.9+pulse*3:1;tk+=go;const w=sk.width,h=sk.height,X=w/2,Y=h*.42,M=Math.hypot(w,h)*.62,calmer=!$('tv').hidden||!$('phone').hidden||!$('bye').hidden;sx.clearRect(0,0,w,h);
+function sky(){const busy2=!$('home').hidden||!$('lobby').hidden,go=busy2?.4+amp*.9+pulse*3:1;tk+=go;const w=sk.width,h=sk.height,X=w/2,Y=h*.42,M=Math.hypot(w,h)*.62,calmer=!$('tv').hidden||!$('phone').hidden||!$('bye').hidden||!$('hello').hidden;sx.clearRect(0,0,w,h);
  const L=rgb.map(v=>Math.round(v+(255-v)*.4)),g=sx.createRadialGradient(X,Y,0,X,Y,M);g.addColorStop(0,`rgba(${L},${busy2?.42+.4*pulse:.5})`);g.addColorStop(1,`rgba(${L},0)`);sx.fillStyle=g;for(let k=0;k<14;k++){if(busy2)sx.globalAlpha=(k+Math.floor(bt))%2?1:1-.55*amp;const a=k*Math.PI/7+tk*.0022,q=.07+.03*Math.sin(k*3+tk*.01);sx.beginPath();sx.moveTo(X,Y);sx.lineTo(X+M*1.3*Math.cos(a-q),Y+M*1.3*Math.sin(a-q));sx.lineTo(X+M*1.3*Math.cos(a+q),Y+M*1.3*Math.sin(a+q));sx.fill()}
  sx.globalAlpha=1;for(const p of SP){p.d+=p.v*go;if(p.d>1)p.d=0;const r=p.d*M;sx.globalAlpha=Math.min(1,p.d*3)*(.5+.5*Math.sin(tk*.06+p.a*9));sx.fillStyle=p.s>2.4?'#ffe27a':'#d6ecff';sx.beginPath();sx.arc(X+r*Math.cos(p.a),Y+r*Math.sin(p.a),p.s*(.5+p.d),0,7);sx.fill()}sx.globalAlpha=1;
  if(calmer)return;const U=Math.min(w,h)*.085;sx.textAlign='center';sx.textBaseline='middle';
@@ -673,24 +745,52 @@ function sky(){const busy2=!$('home').hidden||!$('lobby').hidden,go=busy2?.4+amp
   else{sx.rotate(p.w+tk*.006);sx.fillStyle=p.c;sx.fillRect(-r*.8,-r,r*1.6,r*2);for(let i=0;i<9;i++){sx.fillStyle=(i*7+p.n)%4?'#fff':'#ffd12e';sx.fillRect(-r*.68+(i%3)*r*.47,-r*.5+Math.floor(i/3)*r*.47,r*.42,r*.42)}}
   sx.restore()}
  drip(w,h,U)}
-let fr=0;function loop(now){fr++;if(!$('home').hidden||!$('lobby').hidden||!$('bye').hidden){dance(now);sky()}else if(fr%2&&(!spin||fr%3===0))sky();if(!$('tv').hidden&&W&&IT.length){vel+=((spin?.13:.006)-vel)*.05;ang+=vel;step();render()}requestAnimationFrame(loop)}
+let fr=0;function loop(now){fr++;if(!$('home').hidden||!$('lobby').hidden||!$('bye').hidden||!$('hello').hidden){dance(now);sky()}else if(fr%2&&(!spin||fr%3===0))sky();if(!$('tv').hidden&&W&&IT.length){vel+=((spin?.13:.006)-vel)*.05;ang+=vel;step();render()}requestAnimationFrame(loop)}
 paintColor(color);skySize();
 if(calm)setInterval(()=>{if(!$('tv').hidden&&W&&IT.length)render()},500);else loop();
 
 /* ---------- cartela do celular ---------- */
-let P=null;
-function openPhone(c){const key='card:'+encode(c);const old=store.get(key);P={c,key,it:items(c),...(old&&!old.out?{id:old.id,m:old.m}:{id:newId(),m:[]})};store.set(key,{id:P.id,m:P.m});show('phone');cardUI()}
+let P=null,S=null,hostAt=0,note='',noteT=0,me=cleanName(store.get('me')||'');
+const online=()=>isUp()&&!!S&&Date.now()-hostAt<20000,keep=()=>store.set(P.key,{id:P.id,m:P.m,r:P.r});
+const mine=()=>S?kinds(P.c).map(k=>({k,place:S.w.filter(w=>w.k===k).findIndex(w=>w.id===P.id)+1})).filter(x=>x.place):[];
+const marked=v=>P.m.includes(v),done=()=>kinds(P.c).filter(k=>need(P.k,marked,k)===0);
+function openPhone(c,follow){const key='card:'+encode(c),old=store.get(key),back=old&&!old.out;P={c,key,it:items(c),...(back?{id:old.id,m:old.m,r:old.r}:{id:newId(),m:[]})};P.k=card(c,P.id);S=null;hostAt=0;
+ if(me&&(back||follow))enter();else{$('hname').value=me;$('herr').textContent='';show('hello')}}
+$('hf').onsubmit=e=>{e.preventDefault();const n=cleanName($('hname').value);if(!n){$('herr').textContent='Escreva o seu nome para entrar.';$('hname').focus();return}me=n;store.set('me',n);$('hname').blur();tone(660,0,.12);awake();enter()};
+function enter(){keep();show('phone');cardUI();scrollTo(0,0);if(net&&!net.host&&encode(net.c)===encode(P.c)){hi();return}connect(P.c,false,{up:ok=>{if(ok)hi();state(false)},msg:fromTV})}
+const hi=prev=>send({k:'hi',id:P.id,name:me,...(prev?{prev}:{})});
+let wl;async function awake(){try{wl=await navigator.wakeLock?.request('screen')}catch{}} // a tela não apaga durante o jogo
+addEventListener('visibilitychange',()=>{if(!document.hidden&&P&&!$('phone').hidden){awake();hi()}});
+let beat=0;setInterval(()=>{if(!P||$('phone').hidden)return;if(++beat%4===0)hi();ask();state(false)},2000);
+// completou: o celular grita BINGO sozinho, e repete até a TV responder
+function ask(){if(!online())return;const won=mine().map(x=>x.k);if(done().some(k=>!won.includes(k)))send({k:'bingo',id:P.id,name:me,r:S.r})}
+function say(t){note=t;noteT=Date.now()+3500;state(false);setTimeout(()=>state(false),3600)}
+function fromTV(o){if(o.k==='who'){if(!$('phone').hidden)setTimeout(()=>hi(),Math.random()*600);return}
+ if(o.k==='next'){const c=decode(o.c);if(c&&!$('phone').hidden){try{history.replaceState(null,'','#jogo-'+full(c))}catch{}paintColor(c.color);openPhone(c,true);say('Partida nova! Você ganhou outra cartela.')}return}
+ if(o.k!=='st'||!Array.isArray(o.d)||!Array.isArray(o.w)||S&&o.t<=S.t)return;const had=mine().length,first=!S;S=o;hostAt=Date.now();
+ if(P.r&&P.r!==o.r){P.m=[];P.r=o.r;keep();cardUI();say('Começou de novo! Suas marcas foram limpas.');return}
+ P.r=o.r;const m=P.m.filter(v=>o.d.includes(v));if(m.length!==P.m.length){P.m=m;keep();cardUI()}else keep();
+ const w=mine();if(w.length>had&&!first){[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i*.13,.3));try{navigator.vibrate?.([150,60,150,60,350])}catch{}confetti();setTimeout(()=>$('conf').hidden=true,6000)}
+ ask();state(false)}
 function cardUI(){const k=P.k=card(P.c,P.id);$('pid').lastChild.textContent=P.id;$('pinfo').textContent='Ganha quem fizer '+RULES[P.c.rule]+'.';$('grid').style.gridTemplateColumns=`repeat(${k.n},minmax(0,1fr))`;const w=Math.min(innerWidth,560)/k.n;
  $('grid').innerHTML=k.k.map((v,i)=>{const t=v<0?'Livre':P.it[v].t,f=t.length<4?w*.38:Math.min(w*.24,w*1.2/Math.max(...t.split(/[ -]/).map(x=>x.length)));return`<button data-v="${v}" aria-pressed="${v<0||P.m.includes(v)}" style="font-size:${f.toFixed(1)}px"${v<0?' disabled':''}><span>${esc(t)}</span></button>`}).join('');state(false)}
-function state(sing=true){$('swap').hidden=P.m.length>0;const s=score(P.k,v=>P.m.includes(v)),r=P.c.rule,win=s.full||(r!=='c'&&s.line),was=!$('pb').hidden;$('pb').hidden=!win;$('pbt').textContent=`Grite bem alto e diga o código ${P.id} para conferir na TV!`;
- if(win&&!was&&sing){[523,659,784,1047].forEach((f,i)=>tone(f,i*.12,.25));try{navigator.vibrate?.([120,60,240])}catch{}}}
-$('grid').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const v=+b.dataset.v,on=!P.m.includes(v);P.m=on?[...P.m,v]:P.m.filter(x=>x!==v);b.setAttribute('aria-pressed',on);store.set(P.key,{id:P.id,m:P.m});if(on)tone(700,0,.1);state()};
+function state(sing=true){if(!P)return;const on=online(),won=mine(),full=done(),wait=full.filter(k=>!won.some(w=>w.k===k)),was=!$('pb').hidden,win=won.length>0||full.length>0;
+ $('swap').hidden=P.m.length>0||won.length>0;$('pnet').className=on?'on':'';$('pnet').textContent=me+(on?', conectado à TV':S||isUp()?', procurando a TV...':', sem ligação com a TV');
+ $('pb').hidden=!win;$('pbt').textContent=wait.length&&!on?`Grite bem alto e diga o código ${P.id} para conferir na TV!`:wait.length?'Conferindo com a TV...':won.map(w=>`${w.place}º lugar em ${KN[w.k].toLowerCase()}!`).join(' ')+(won.length<kinds(P.c).length?' Agora corra atrás da cartela cheia!':'');
+ const l=S?.d.at(-1);$('ptip').textContent=Date.now()<noteT?note:on&&l!=null&&P.it[l]?`Última que saiu: ${P.it[l].t}. Se você tem, toque nela!`:on?'Tudo pronto! O sorteio vai começar na TV.':'Quando sair na TV, toque na casa para marcar. Tocou errado? Toque de novo.';
+ $('prank').innerHTML=!S?'':kinds(P.c).map(k=>[k,S.w.filter(w=>w.k===k)]).filter(x=>x[1].length).map(([k,w])=>`<div>${KN[k]}: ${w.slice(0,5).map((x,i)=>`<b>${i+1}º</b> ${esc(cleanName(x.name)||x.id)}`).join(' ')}</div>`).join('');
+ if(win&&!was&&sing&&!on){[523,659,784,1047].forEach((f,i)=>tone(f,i*.12,.25));try{navigator.vibrate?.([120,60,240])}catch{}}}
+$('grid').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const v=+b.dataset.v,on=!P.m.includes(v);
+ if(on&&online()&&!S.d.includes(v)){b.classList.remove('no');void b.offsetWidth;b.classList.add('no');tone(180,0,.18,.12,'sawtooth');say(oneOf(EARLY).replace('#',P.it[v].t));return}
+ P.m=on?[...P.m,v]:P.m.filter(x=>x!==v);b.setAttribute('aria-pressed',on);keep();if(on)tone(700,0,.1);ask();state()};
+const EARLY=['# ainda não saiu. Segura a ansiedade!','Calma! # ainda está girando no globo.','# não saiu ainda. Eu vi, hein!'];
+$('pnet').onclick=()=>{$('hname').value=me;$('herr').textContent='';show('hello')};
 function twice(b,txt,fn){const o=b.textContent;let t;b.onclick=()=>{if(b.dataset.s){clearTimeout(t);delete b.dataset.s;b.textContent=o;fn()}else{b.dataset.s=1;b.textContent=txt;t=setTimeout(()=>{delete b.dataset.s;b.textContent=o},3000)}}}
-twice($('clr'),'Limpar mesmo?',()=>{P.m=[];store.set(P.key,{id:P.id,m:[]});cardUI()});
-twice($('swap'),'Trocar mesmo?',()=>{P.id=newId();P.m=[];store.set(P.key,{id:P.id,m:[]});cardUI()});
+twice($('clr'),'Limpar mesmo?',()=>{P.m=[];keep();cardUI()});
+twice($('swap'),'Trocar mesmo?',()=>{const prev=P.id;P.id=newId();P.m=[];keep();cardUI();hi(prev)});
 const BYE=['A cartela vai descansar. Você também pode!','O globo já está com saudade!','Leve o abraço, deixe a louça lavada!','A sorte mandou avisar que volta logo!'];
-twice($('out'),'Toque de novo para sair',()=>{store.set(P.key,{id:P.id,m:P.m,out:1});try{history.replaceState(null,'',location.pathname+location.search)}catch{}$('byet').textContent=oneOf(BYE);show('bye');scrollTo(0,0)});
-$('back').onclick=()=>{store.set(P.key,{id:P.id,m:P.m});try{history.replaceState(null,'','#jogo-'+full(P.c))}catch{}show('phone');cardUI()};
+twice($('out'),'Toque de novo para sair',()=>{store.set(P.key,{id:P.id,m:P.m,r:P.r,out:1});send({k:'bye',id:P.id});const n=net;net=null;setTimeout(()=>hang(n),1200);try{wl?.release()}catch{}try{history.replaceState(null,'',location.pathname+location.search)}catch{}$('byet').textContent=oneOf(BYE);show('bye');scrollTo(0,0)});
+$('back').onclick=()=>{try{history.replaceState(null,'','#jogo-'+full(P.c))}catch{}enter()};
 
 /* ---------- entrada ---------- */
 function route(){document.querySelectorAll('dialog[open]').forEach(d=>d.close());const h=location.hash;if(h.startsWith('#jogo-')){const c=decode(h);if(c)return paintColor(c.color), openPhone(c);openHome();$('d-join').showModal();$('jerr').textContent='Este link de partida está incompleto. Leia o QR Code de novo.'}else openHome()}
