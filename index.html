@@ -62,10 +62,10 @@ fieldset{border:0;padding:0;margin:0}legend,.lab{padding:0;margin-bottom:6px;dis
  <div class="sign" role="img" aria-label="Bingo"></div>
  <h1>Pegue sua cartela e boa sorte!</h1>
  <div class="acts"><button class="go" id="go-setup">Montar partida</button><button class="go" id="go-join" style="background:#fff;box-shadow:0 5px 0 #9aa7c4">Sou jogador</button><button data-help>Como jogar</button><button id="resume" hidden>Continuar a partida anterior</button></div>
- <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 2.4</p>
+ <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 2.5</p>
 </main>
 <main id="lobby" hidden>
- <div class="l"><div class="sign" role="img" aria-label="Bingo"></div><h2 id="linfo"></h2><p id="lrule"></p><div class="plays" id="lplay"></div><div class="acts"><button class="go" id="start">Começar o sorteio</button><button data-help>Como jogar</button><button id="lback">Mudar a partida</button></div><p class="by">Desenvolvimento: Sidnei de Almeida · Versão 2.4</p></div>
+ <div class="l"><div class="sign" role="img" aria-label="Bingo"></div><h2 id="linfo"></h2><p id="lrule"></p><div class="plays" id="lplay"></div><div class="acts"><button class="go" id="start">Começar o sorteio</button><button data-help>Como jogar</button><button id="lback">Mudar a partida</button></div><p class="by">Desenvolvimento: Sidnei de Almeida · Versão 2.5</p></div>
  <div id="lqr"><h2>Leia com o celular e pegue sua cartela</h2><div id="lqrc"></div><p class="code"></p></div>
 </main>
 <dialog id="d-setup">
@@ -142,7 +142,7 @@ dialog h2{font-size:34px;margin-bottom:12px}dialog form,dialog .col{display:grid
   <div><h2>Leia e pegue sua cartela</h2></div>
   <div><button id="qr" aria-label="Ampliar o QR Code"></button><p class="code" id="code" style="margin-top:8px"></p></div>
   <div><p id="lastlab" style="margin-bottom:6px">Últimas sorteadas</p><div id="last"></div></div>
-  <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 2.4</p>
+  <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 2.5</p>
  </section>
  <section id="stage"><canvas id="globe" role="img" aria-label="Globo de bingo com bolinhas girando"></canvas><div id="ball" hidden></div></section>
  <section id="right"><p class="big" id="say" aria-live="polite"></p><p id="joke"></p><p id="count"></p><div id="board"></div><div id="winners"></div><div class="plays" id="plays"></div></section>
@@ -218,7 +218,7 @@ dialog h2{font-size:34px;margin-bottom:12px}dialog form,dialog .col{display:grid
  <div id="pb" hidden role="status"><p class="big">BINGO!</p><p id="pbt"></p></div>
  <p id="ptip" aria-live="polite"></p><p id="prank"></p>
  <footer><button id="clr">Limpar marcas</button><button id="swap">Trocar cartela</button><button id="out">Sair do jogo</button></footer>
- <p class="by" style="text-align:center">Desenvolvimento: Sidnei de Almeida · Versão 2.4</p>
+ <p class="by" style="text-align:center">Desenvolvimento: Sidnei de Almeida · Versão 2.5</p>
 </main>
 
 <main id="bye" hidden>
@@ -227,7 +227,7 @@ dialog h2{font-size:34px;margin-bottom:12px}dialog form,dialog .col{display:grid
  <p id="byet"></p>
  <p>Para entrar de novo, leia o QR Code que está na TV. Você recebe uma cartela nova.</p>
  <button id="back">Saí sem querer, voltar à minha cartela</button>
- <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 2.4</p>
+ <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 2.5</p>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
@@ -829,7 +829,9 @@ const HELP=[
 ['j','Como se ganha',[['Linha deitada',i=>i>4&&i<10],['Linha em pé',i=>i%5===3],['Diagonal',i=>i%6===0],['Cartela cheia',()=>1]].map(([t,f])=>`<div class="way">${gr(f)}${t}</div>`).join(''),'<p>Antes de começar, quem comanda escolhe o que vale: <b>uma linha</b>, a <b>cartela cheia</b>, ou primeiro a linha e depois a cheia.</p><p>Na cartela 5×5, a casa do meio é livre e já conta como marcada.</p>'],
 ['j','BINGO!',`<div class="phm"><div class="pill" style="font:400 1.7em/1 'Lilita One',Impact,sans-serif">BINGO!</div><b>1º lugar em linha!</b></div><div class="tvm"><div class="rk"><div><b>1º</b> Maria</div><div><b>2º</b> João</div><div><b>3º</b> Lia</div></div></div>`,'<p>Completou? O celular dá <b>BINGO sozinho</b>, a TV confere e mostra o seu nome e a sua colocação.</p><p>O jogo continua, para saber quem fica em 2º, 3º e assim por diante.</p>'],
 ['j','Botões do celular',kv([['Trocar cartela','Pega outra. Só antes de marcar a primeira casa.'],['Limpar marcas','Desmarca tudo.'],['Seu nome','Toque nele para corrigir.'],['Sair do jogo','Para voltar, leia o QR Code de novo.'],['Código','As 4 letras no alto da cartela.']]),'<p>Se aparecer <b>sem ligação com a TV</b>, continue jogando normalmente.</p><p>Quando completar, grite <b>BINGO</b> e diga o código da sua cartela, para conferirem na TV.</p>'],
-['c','Monte a partida',`<div class="tvm" style="flex-direction:column;align-items:stretch;gap:.55em"><b>Montar a partida</b><div class="fld">Números de 1 a 75</div><div class="fld">Cartela 5×5, 24 casas</div><div class="fld">Ganha: uma linha</div><div class="pill" style="text-align:center">Criar partida</div></div>`,'<ol><li>Abra o bingo no computador e espelhe a tela na TV.</li><li>Clique em <b>Montar partida</b>.</li><li>Escolha números ou palavras, o tamanho da cartela, o que vale para ganhar e a cor do fundo.</li></ol><p style="margin-top:10px">Quem comanda também pode jogar pelo celular.</p>'],
+['c','Monte a partida',`<div class="tvm" style="flex-direction:column;align-items:stretch;gap:.55em"><b>Montar a partida</b><div class="fld">Números de 1 a 75</div><div class="fld">Cartela 5×5, 24 casas</div><div class="fld">Ganha: uma linha</div><div class="pill" style="text-align:center">Criar partida</div></div>`,'<ol><li>Abra o bingo no computador e espelhe a tela na TV.</li><li>Clique em <b>Montar partida</b>.</li><li>Escolha o tipo de jogo, o tamanho da cartela, o que vale para ganhar e a cor do fundo. As próximas telas mostram as opções.</li></ol><p style="margin-top:10px">Quem comanda também pode jogar pelo celular.</p>'],
+['c','Números ou palavras',kv([['Números','De 1 a 30, 50, 75, 90, 100 ou outro limite.'],['Português','Palavras em português na cartela e na narração.'],['Inglês','Palavras em inglês, faladas em inglês.'],['Inglês com tradução','Cartela em inglês. A TV mostra e fala também em português.']]),'<p>Em <b>Jogar com</b>, escolha um dos quatro tipos de jogo.</p><p>As opções em inglês são ótimas para aprender brincando: <b>Dog = Cachorro</b>.</p>'],
+['c','Escolha o tema',kv(Object.values(THEMES).map(([n,w])=>[n,w.slice(0,3).map(x=>x[0]).join(', ')+'...'])),'<p>Nos jogos com palavras, escolha um dos cinco temas. Todos funcionam em português e em inglês.</p><p>Você também decide <b>quantas palavras</b> entram no sorteio, até 36. Com menos palavras, a partida acaba mais rápido.</p><p>O tamanho da cartela pode ser 3×3, 4×4 ou 5×5.</p>'],
 ['c','Comande o sorteio',kv([['Começar o sorteio','Quando os nomes já estiverem na tela.'],['Girar o globo','Sorteia. A barra de espaço também serve.'],['Automático','Sorteia sozinho no ritmo que você escolher.'],['Repetir','Fala de novo o que saiu.'],['Conferir BINGO','Para quem estiver sem ligação: digite o código.']]),'<p>Os nomes aparecem na TV conforme o pessoal entra. Quem estiver a uma casa de ganhar fica em amarelo.</p><p>O <b>som</b> e as <b>piadinhas</b> ligam e desligam separados, na barra de baixo.</p>'],
 ['c','Jogar outra vez',`<div class="tvm" style="flex-direction:column;align-items:stretch;gap:.7em;text-align:center"><b>Partida</b><div class="fld" style="text-align:center">Recomeçar com as mesmas cartelas</div><div class="fld" style="text-align:center">Montar outra partida</div></div>${bl(7,3,5)}`,'<p>No botão <b>Partida</b>, você recomeça com as mesmas cartelas ou monta uma nova. Os celulares conectados mudam sozinhos.</p><p>Deixe o bingo aberto no computador até o fim: é ele que confere quem ganhou.</p>']];
 $('hs').innerHTML=HELP.map(([,h,a,t])=>`<section><div class="art"><div class="ai${h==='Como se ganha'?' wrap':''}">${a}</div></div><div><h2>${h}</h2>${t}</div></section>`).join('');
