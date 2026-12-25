@@ -31,6 +31,7 @@ button:disabled{opacity:.55;cursor:default}
 .sign u{position:absolute;width:2.5%;aspect-ratio:1;border-radius:50%;translate:-50% -50%;background:radial-gradient(#fff 25%,#ffe680);animation:bulb .9s infinite steps(1)}
 @keyframes bulb{0%{background:radial-gradient(#fff 30%,#fff09a);box-shadow:0 0 14px 5px #fff3a0}50%{background:#b86b12;box-shadow:none}}
 .b{--c:#1769d2;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;color:var(--ink);font-family:"Lilita One",Impact,sans-serif;font-weight:400;text-align:center;line-height:1;background:radial-gradient(circle at 34% 24%,#fff8,transparent 30%),radial-gradient(circle at 50% 50%,#fff 0 47%,transparent 48.5%),radial-gradient(circle at 40% 35%,var(--c) 55%,color-mix(in srgb,var(--c),#000 45%))}
+#mus{position:fixed;top:14px;right:14px;z-index:3;border:2px solid #ffd12e88}
 #home{min-height:100%;display:grid;align-content:center;justify-items:center;gap:clamp(20px,4vh,44px);padding:24px 16px;text-align:center}
 #home h1{font-size:clamp(24px,3.4vw,46px);text-shadow:0 3px 10px #0008}
 .acts{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
@@ -54,14 +55,15 @@ fieldset{border:0;padding:0;margin:0}legend,.lab{padding:0;margin-bottom:6px;dis
 @media(max-width:700px){#lobby{grid-template-columns:minmax(0,1fr)}}
 </style>
 <canvas id="sky" aria-hidden="true"></canvas>
+<button id="mus" hidden></button>
 <main id="home" hidden>
  <div class="sign" role="img" aria-label="Bingo"></div>
  <h1>Pegue sua cartela e boa sorte!</h1>
  <div class="acts"><button class="go" id="go-setup">Montar partida</button><button class="go" id="go-join" style="background:#fff;box-shadow:0 5px 0 #9aa7c4">Sou jogador</button><button id="resume" hidden>Continuar a partida anterior</button></div>
- <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 1.1</p>
+ <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 1.2</p>
 </main>
 <main id="lobby" hidden>
- <div class="l"><div class="sign" role="img" aria-label="Bingo"></div><h2 id="linfo"></h2><p id="lrule"></p><div class="acts"><button class="go" id="start">Começar o sorteio</button><button id="lback">Mudar a partida</button></div><p class="by">Desenvolvimento: Sidnei de Almeida · Versão 1.1</p></div>
+ <div class="l"><div class="sign" role="img" aria-label="Bingo"></div><h2 id="linfo"></h2><p id="lrule"></p><div class="acts"><button class="go" id="start">Começar o sorteio</button><button id="lback">Mudar a partida</button></div><p class="by">Desenvolvimento: Sidnei de Almeida · Versão 1.2</p></div>
  <div id="lqr"><h2>Leia com o celular e pegue sua cartela</h2><div id="lqrc"></div><p class="code"></p></div>
 </main>
 <dialog id="d-setup">
@@ -134,7 +136,7 @@ dialog h2{font-size:34px;margin-bottom:12px}dialog form,dialog .col{display:grid
   <div><h2>Leia e pegue sua cartela</h2></div>
   <div><button id="qr" aria-label="Ampliar o QR Code"></button><p class="code" id="code" style="margin-top:8px"></p></div>
   <div><p id="lastlab" style="margin-bottom:6px">Últimas sorteadas</p><div id="last"></div></div>
-  <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 1.1</p>
+  <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 1.2</p>
  </section>
  <section id="stage"><canvas id="globe" role="img" aria-label="Globo de bingo com bolinhas girando"></canvas><div id="ball" hidden></div></section>
  <section id="right"><p class="big" id="say" aria-live="polite"></p><p id="joke"></p><p id="count"></p><div id="board"></div><p id="winners"></p></section>
@@ -173,7 +175,7 @@ dialog h2{font-size:34px;margin-bottom:12px}dialog form,dialog .col{display:grid
  <div id="pb" hidden role="status"><p class="big">BINGO!</p><p id="pbt"></p></div>
  <p id="ptip">Quando sair na TV, toque na casa para marcar. Tocou errado? Toque de novo.</p>
  <footer><button id="clr">Limpar marcas</button><button id="swap">Trocar cartela</button></footer>
- <p class="by" style="text-align:center">Desenvolvimento: Sidnei de Almeida · Versão 1.1</p>
+ <p class="by" style="text-align:center">Desenvolvimento: Sidnei de Almeida · Versão 1.2</p>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
@@ -531,7 +533,20 @@ $('go-setup').onclick=()=>$('d-setup').showModal();$('go-join').onclick=()=>$('d
 /* ---------- tela da TV ---------- */
 let G=null,IT=[],busy=false,timer=0,spin=0;
 const save=()=>store.set('game',G);
-const show=id=>{for(const m of['home','lobby','tv','phone'])$(m).hidden=m!==id};
+/* música de abertura: toca no letreiro e na tela do QR Code, some quando o sorteio começa */
+const song=new Audio();song.loop=true;song.preload='none';song.src='musica.mp3';
+let musOn=store.get('music')!==false,touched=false,fade=0,songOK=true;const VOL=.55;
+const opening=()=>!$('home').hidden||!$('lobby').hidden;
+function music(){const go=opening()&&musOn&&touched&&songOK;clearInterval(fade);
+ if(go&&song.paused){song.volume=0;song.play().catch(()=>{touched=false;musLabel()})}
+ if(go||!song.paused)fade=setInterval(()=>{const v=song.volume+(go?.04:-.03);if(go?v>=VOL:v<=0){clearInterval(fade);song.volume=go?VOL:0;if(!go)song.pause()}else song.volume=v},60);
+ musLabel()}
+function musLabel(){$('mus').hidden=!songOK||!opening();$('mus').textContent=!musOn?'Música desligada':touched?'Música ligada':'Tocar música'}
+$('mus').onclick=()=>{musOn=touched?!musOn:true;touched=true;store.set('music',musOn);music()};
+song.addEventListener('error',()=>{songOK=false;musLabel()});
+// o navegador só libera som depois do primeiro toque ou tecla
+for(const ev of['click','keydown'])addEventListener(ev,e=>{if(touched||e.target.id==='mus'||!opening())return;touched=true;music()});
+const show=id=>{for(const m of['home','lobby','tv','phone'])$(m).hidden=m!==id;music()};
 function openHome(){stopAuto();show('home');const g=store.get('game');$('resume').hidden=!(g&&decode(encode(g.c)))}
 $('resume').onclick=()=>{G=store.get('game');G.c.color??=color;paintColor(G.c.color);G.drawn.length?openTV():openLobby()};
 function qrSVG(t){try{const q=qrcode(0,'M');q.addData(t);q.make();const n=q.getModuleCount();let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x} ${y}h1v1h-1z`;return`<svg viewBox="-2 -2 ${n+4} ${n+4}" shape-rendering="crispEdges"><path fill="#fff" d="M-2-2h${n+4}v${n+4}h-${n+4}z"/><path fill="#000" d="${d}"/></svg>`}catch{return'O QR Code não carregou. Use o código abaixo.'}}
