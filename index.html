@@ -60,10 +60,10 @@ fieldset{border:0;padding:0;margin:0}legend,.lab{padding:0;margin-bottom:6px;dis
  <div class="sign" role="img" aria-label="Bingo"></div>
  <h1>Pegue sua cartela e boa sorte!</h1>
  <div class="acts"><button class="go" id="go-setup">Montar partida</button><button class="go" id="go-join" style="background:#fff;box-shadow:0 5px 0 #9aa7c4">Sou jogador</button><button id="resume" hidden>Continuar a partida anterior</button></div>
- <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 1.2</p>
+ <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 1.3</p>
 </main>
 <main id="lobby" hidden>
- <div class="l"><div class="sign" role="img" aria-label="Bingo"></div><h2 id="linfo"></h2><p id="lrule"></p><div class="acts"><button class="go" id="start">Começar o sorteio</button><button id="lback">Mudar a partida</button></div><p class="by">Desenvolvimento: Sidnei de Almeida · Versão 1.2</p></div>
+ <div class="l"><div class="sign" role="img" aria-label="Bingo"></div><h2 id="linfo"></h2><p id="lrule"></p><div class="acts"><button class="go" id="start">Começar o sorteio</button><button id="lback">Mudar a partida</button></div><p class="by">Desenvolvimento: Sidnei de Almeida · Versão 1.3</p></div>
  <div id="lqr"><h2>Leia com o celular e pegue sua cartela</h2><div id="lqrc"></div><p class="code"></p></div>
 </main>
 <dialog id="d-setup">
@@ -136,7 +136,7 @@ dialog h2{font-size:34px;margin-bottom:12px}dialog form,dialog .col{display:grid
   <div><h2>Leia e pegue sua cartela</h2></div>
   <div><button id="qr" aria-label="Ampliar o QR Code"></button><p class="code" id="code" style="margin-top:8px"></p></div>
   <div><p id="lastlab" style="margin-bottom:6px">Últimas sorteadas</p><div id="last"></div></div>
-  <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 1.2</p>
+  <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 1.3</p>
  </section>
  <section id="stage"><canvas id="globe" role="img" aria-label="Globo de bingo com bolinhas girando"></canvas><div id="ball" hidden></div></section>
  <section id="right"><p class="big" id="say" aria-live="polite"></p><p id="joke"></p><p id="count"></p><div id="board"></div><p id="winners"></p></section>
@@ -167,15 +167,26 @@ dialog h2{font-size:34px;margin-bottom:12px}dialog form,dialog .col{display:grid
 #grid button::before{content:"";position:absolute;inset:6%;border-radius:50%;background:var(--sun);transform:scale(0);transition:transform .25s cubic-bezier(.2,1.6,.4,1)}
 #grid button[aria-pressed=true]::before{transform:none}#grid button span{position:relative}
 #pb{background:var(--sun);color:var(--ink);border-radius:20px;padding:18px;text-align:center}#pb .big{font-size:56px;animation:beat .5s infinite alternate}
-#phone footer{margin-top:auto;display:flex;gap:10px}#phone footer button{flex:1}
+#phone footer{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px}#phone footer button{flex:1 1 40%}#out{flex-basis:100%!important;background:none;border:2px solid #ffffff80}
+#bye{min-height:100%;display:grid;align-content:center;justify-items:center;gap:22px;padding:24px 18px;text-align:center}
+#bye h1{font-size:clamp(34px,10vw,56px)}#bye>p{max-width:32ch}#bye .sign{width:min(92vw,520px)}
 </style>
 <main id="phone" hidden>
  <header><div><h1>Minha cartela</h1><p id="pinfo"></p></div><p id="pid">Código<b></b></p></header>
  <div id="grid"></div>
  <div id="pb" hidden role="status"><p class="big">BINGO!</p><p id="pbt"></p></div>
  <p id="ptip">Quando sair na TV, toque na casa para marcar. Tocou errado? Toque de novo.</p>
- <footer><button id="clr">Limpar marcas</button><button id="swap">Trocar cartela</button></footer>
- <p class="by" style="text-align:center">Desenvolvimento: Sidnei de Almeida · Versão 1.2</p>
+ <footer><button id="clr">Limpar marcas</button><button id="swap">Trocar cartela</button><button id="out">Sair do jogo</button></footer>
+ <p class="by" style="text-align:center">Desenvolvimento: Sidnei de Almeida · Versão 1.3</p>
+</main>
+
+<main id="bye" hidden>
+ <div class="sign" role="img" aria-label="Bingo"></div>
+ <h1>Valeu por jogar!</h1>
+ <p id="byet"></p>
+ <p>Para entrar de novo, leia o QR Code que está na TV. Você recebe uma cartela nova.</p>
+ <button id="back">Saí sem querer, voltar à minha cartela</button>
+ <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 1.3</p>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
@@ -546,7 +557,7 @@ $('mus').onclick=()=>{musOn=touched?!musOn:true;touched=true;store.set('music',m
 song.addEventListener('error',()=>{songOK=false;musLabel()});
 // o navegador só libera som depois do primeiro toque ou tecla
 for(const ev of['click','keydown'])addEventListener(ev,e=>{if(touched||e.target.id==='mus'||!opening())return;touched=true;music()});
-const show=id=>{for(const m of['home','lobby','tv','phone'])$(m).hidden=m!==id;music()};
+const show=id=>{for(const m of['home','lobby','tv','phone','bye'])$(m).hidden=m!==id;music()};
 function openHome(){stopAuto();show('home');const g=store.get('game');$('resume').hidden=!(g&&decode(encode(g.c)))}
 $('resume').onclick=()=>{G=store.get('game');G.c.color??=color;paintColor(G.c.color);G.drawn.length?openTV():openLobby()};
 function qrSVG(t){try{const q=qrcode(0,'M');q.addData(t);q.make();const n=q.getModuleCount();let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x} ${y}h1v1h-1z`;return`<svg viewBox="-2 -2 ${n+4} ${n+4}" shape-rendering="crispEdges"><path fill="#fff" d="M-2-2h${n+4}v${n+4}h-${n+4}z"/><path fill="#000" d="${d}"/></svg>`}catch{return'O QR Code não carregou. Use o código abaixo.'}}
@@ -629,7 +640,7 @@ const sk=$('sky'),sx=sk.getContext('2d'),SP=Array.from({length:150},()=>({a:Math
  FL=Array.from({length:18},(_,i)=>({a:i*2.4+.3,d:i/18,v:.0011+Math.random()*.0009,k:i%3,n:1+Math.floor(Math.random()*90),c:COL[i%5],w:Math.random()*6,z:.6+Math.random()*.7}));let tk=0;
 function skySize(){sk.width=innerWidth;sk.height=innerHeight;if(calm)sky()}addEventListener('resize',skySize);
 function star(r){sx.beginPath();for(let i=0;i<10;i++){const q=i%2?r*.5:r,a=i*Math.PI/5-Math.PI/2;sx.lineTo(q*Math.cos(a),q*Math.sin(a))}sx.closePath()}
-function sky(){tk++;const w=sk.width,h=sk.height,X=w/2,Y=h*.42,M=Math.hypot(w,h)*.62,calmer=!$('tv').hidden||!$('phone').hidden;sx.clearRect(0,0,w,h);
+function sky(){tk++;const w=sk.width,h=sk.height,X=w/2,Y=h*.42,M=Math.hypot(w,h)*.62,calmer=!$('tv').hidden||!$('phone').hidden||!$('bye').hidden;sx.clearRect(0,0,w,h);
  const L=rgb.map(v=>Math.round(v+(255-v)*.4)),g=sx.createRadialGradient(X,Y,0,X,Y,M);g.addColorStop(0,`rgba(${L},.5)`);g.addColorStop(1,`rgba(${L},0)`);sx.fillStyle=g;for(let k=0;k<14;k++){const a=k*Math.PI/7+tk*.0012,q=.07+.03*Math.sin(k*3+tk*.01);sx.beginPath();sx.moveTo(X,Y);sx.lineTo(X+M*1.3*Math.cos(a-q),Y+M*1.3*Math.sin(a-q));sx.lineTo(X+M*1.3*Math.cos(a+q),Y+M*1.3*Math.sin(a+q));sx.fill()}
  for(const p of SP){p.d+=p.v;if(p.d>1)p.d=0;const r=p.d*M;sx.globalAlpha=Math.min(1,p.d*3)*(.5+.5*Math.sin(tk*.06+p.a*9));sx.fillStyle=p.s>2.4?'#ffe27a':'#d6ecff';sx.beginPath();sx.arc(X+r*Math.cos(p.a),Y+r*Math.sin(p.a),p.s*(.5+p.d),0,7);sx.fill()}sx.globalAlpha=1;
  if(calmer)return;const U=Math.min(w,h)*.085;sx.textAlign='center';sx.textBaseline='middle';
@@ -638,21 +649,24 @@ function sky(){tk++;const w=sk.width,h=sk.height,X=w/2,Y=h*.42,M=Math.hypot(w,h)
   else if(p.k===1){sx.rotate(p.w);sx.scale(Math.cos(tk*.035+p.w),1);star(r*.95);sx.fillStyle='#c47a05';sx.fill();sx.translate(-r*.05,-r*.06);star(r*.85);sx.fillStyle='#ffd12e';sx.fill();star(r*.45);sx.fillStyle='#fff0a0';sx.fill()}
   else{sx.rotate(p.w+tk*.006);sx.fillStyle=p.c;sx.fillRect(-r*.8,-r,r*1.6,r*2);for(let i=0;i<9;i++){sx.fillStyle=(i*7+p.n)%4?'#fff':'#ffd12e';sx.fillRect(-r*.68+(i%3)*r*.47,-r*.5+Math.floor(i/3)*r*.47,r*.42,r*.42)}}
   sx.restore()}}
-let fr=0;function loop(){if(++fr%2||$('home').hidden&&$('lobby').hidden){if(!spin||fr%3===0)sky()}if(!$('tv').hidden&&W&&IT.length){vel+=((spin?.13:.006)-vel)*.05;ang+=vel;step();render()}requestAnimationFrame(loop)}
+let fr=0;function loop(){if(++fr%2||$('home').hidden&&$('lobby').hidden&&$('bye').hidden){if(!spin||fr%3===0)sky()}if(!$('tv').hidden&&W&&IT.length){vel+=((spin?.13:.006)-vel)*.05;ang+=vel;step();render()}requestAnimationFrame(loop)}
 paintColor(color);skySize();
 if(calm)setInterval(()=>{if(!$('tv').hidden&&W&&IT.length)render()},500);else loop();
 
 /* ---------- cartela do celular ---------- */
 let P=null;
-function openPhone(c){const key='card:'+encode(c);P={c,key,it:items(c),...(store.get(key)||{id:newId(),m:[]})};store.set(key,{id:P.id,m:P.m});show('phone');cardUI()}
+function openPhone(c){const key='card:'+encode(c);const old=store.get(key);P={c,key,it:items(c),...(old&&!old.out?{id:old.id,m:old.m}:{id:newId(),m:[]})};store.set(key,{id:P.id,m:P.m});show('phone');cardUI()}
 function cardUI(){const k=P.k=card(P.c,P.id);$('pid').lastChild.textContent=P.id;$('pinfo').textContent='Ganha quem fizer '+RULES[P.c.rule]+'.';$('grid').style.gridTemplateColumns=`repeat(${k.n},minmax(0,1fr))`;const w=Math.min(innerWidth,560)/k.n;
  $('grid').innerHTML=k.k.map((v,i)=>{const t=v<0?'Livre':P.it[v].t,f=t.length<4?w*.38:Math.min(w*.24,w*1.2/Math.max(...t.split(/[ -]/).map(x=>x.length)));return`<button data-v="${v}" aria-pressed="${v<0||P.m.includes(v)}" style="font-size:${f.toFixed(1)}px"${v<0?' disabled':''}><span>${esc(t)}</span></button>`}).join('');state(false)}
-function state(sing=true){const s=score(P.k,v=>P.m.includes(v)),r=P.c.rule,win=s.full||(r!=='c'&&s.line),was=!$('pb').hidden;$('pb').hidden=!win;$('pbt').textContent=`Grite bem alto e diga o código ${P.id} para conferir na TV!`;
+function state(sing=true){$('swap').hidden=P.m.length>0;const s=score(P.k,v=>P.m.includes(v)),r=P.c.rule,win=s.full||(r!=='c'&&s.line),was=!$('pb').hidden;$('pb').hidden=!win;$('pbt').textContent=`Grite bem alto e diga o código ${P.id} para conferir na TV!`;
  if(win&&!was&&sing){[523,659,784,1047].forEach((f,i)=>tone(f,i*.12,.25));try{navigator.vibrate?.([120,60,240])}catch{}}}
 $('grid').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const v=+b.dataset.v,on=!P.m.includes(v);P.m=on?[...P.m,v]:P.m.filter(x=>x!==v);b.setAttribute('aria-pressed',on);store.set(P.key,{id:P.id,m:P.m});if(on)tone(700,0,.1);state()};
 function twice(b,txt,fn){const o=b.textContent;let t;b.onclick=()=>{if(b.dataset.s){clearTimeout(t);delete b.dataset.s;b.textContent=o;fn()}else{b.dataset.s=1;b.textContent=txt;t=setTimeout(()=>{delete b.dataset.s;b.textContent=o},3000)}}}
 twice($('clr'),'Limpar mesmo?',()=>{P.m=[];store.set(P.key,{id:P.id,m:[]});cardUI()});
 twice($('swap'),'Trocar mesmo?',()=>{P.id=newId();P.m=[];store.set(P.key,{id:P.id,m:[]});cardUI()});
+const BYE=['A cartela vai descansar. Você também pode!','O globo já está com saudade!','Leve o abraço, deixe a louça lavada!','A sorte mandou avisar que volta logo!'];
+twice($('out'),'Toque de novo para sair',()=>{store.set(P.key,{id:P.id,m:P.m,out:1});try{history.replaceState(null,'',location.pathname+location.search)}catch{}$('byet').textContent=oneOf(BYE);show('bye');scrollTo(0,0)});
+$('back').onclick=()=>{store.set(P.key,{id:P.id,m:P.m});try{history.replaceState(null,'','#jogo-'+full(P.c))}catch{}show('phone');cardUI()};
 
 /* ---------- entrada ---------- */
 function route(){document.querySelectorAll('dialog[open]').forEach(d=>d.close());const h=location.hash;if(h.startsWith('#jogo-')){const c=decode(h);if(c)return paintColor(c.color), openPhone(c);openHome();$('d-join').showModal();$('jerr').textContent='Este link de partida está incompleto. Leia o QR Code de novo.'}else openHome()}
