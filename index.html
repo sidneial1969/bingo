@@ -58,10 +58,10 @@ fieldset{border:0;padding:0;margin:0}legend,.lab{padding:0;margin-bottom:6px;dis
  <div class="sign" role="img" aria-label="Bingo"></div>
  <h1>Pegue sua cartela e boa sorte!</h1>
  <div class="acts"><button class="go" id="go-setup">Montar partida</button><button class="go" id="go-join" style="background:#fff;box-shadow:0 5px 0 #9aa7c4">Sou jogador</button><button id="resume" hidden>Continuar a partida anterior</button></div>
- <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 1.0</p>
+ <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 1.1</p>
 </main>
 <main id="lobby" hidden>
- <div class="l"><div class="sign" role="img" aria-label="Bingo"></div><h2 id="linfo"></h2><p id="lrule"></p><div class="acts"><button class="go" id="start">Começar o sorteio</button><button id="lback">Mudar a partida</button></div><p class="by">Desenvolvimento: Sidnei de Almeida · Versão 1.0</p></div>
+ <div class="l"><div class="sign" role="img" aria-label="Bingo"></div><h2 id="linfo"></h2><p id="lrule"></p><div class="acts"><button class="go" id="start">Começar o sorteio</button><button id="lback">Mudar a partida</button></div><p class="by">Desenvolvimento: Sidnei de Almeida · Versão 1.1</p></div>
  <div id="lqr"><h2>Leia com o celular e pegue sua cartela</h2><div id="lqrc"></div><p class="code"></p></div>
 </main>
 <dialog id="d-setup">
@@ -100,7 +100,8 @@ fieldset{border:0;padding:0;margin:0}legend,.lab{padding:0;margin-bottom:6px;dis
 #ball.pop{animation:pop 1.1s ease-out}
 @keyframes pop{0%{transform:translateY(-62%) scale(.14) rotate(-540deg)}45%{transform:translateY(0) scale(.5,.44) rotate(-120deg)}62%{transform:translateY(-22%) scale(1.15)}80%{transform:translateY(0) scale(1.06,.94)}100%{transform:none}}
 #right{display:flex;flex-direction:column;gap:10px;background:var(--deep);border-radius:22px;padding:16px;overflow:auto;box-shadow:inset 0 0 0 3px #ffd12e88}
-#say{font-size:clamp(24px,2.7vw,54px);min-height:2.1em;display:flex;align-items:center}
+#say{font-size:clamp(24px,2.7vw,54px);min-height:1.15em;display:flex;align-items:center}
+#joke{font-size:clamp(17px,1.5vw,32px);line-height:1.25;min-height:2.5em;color:var(--sun)}#joke.pop{animation:jk .6s cubic-bezier(.2,1.6,.4,1)}@keyframes jk{0%{transform:scale(.6) rotate(-4deg);opacity:0}}
 #board{flex:1;display:grid;gap:clamp(3px,.35vw,7px);grid-template-columns:repeat(10,minmax(0,1fr))}
 #board.w{grid-template-columns:repeat(3,minmax(0,1fr))}
 #board i{font-style:normal;font-weight:900;display:grid;place-items:center;border-radius:9px;background:#ffffff1c;color:#fff;font-size:clamp(14px,1.45vw,30px);line-height:1.05;text-align:center;padding:2px;transition:background .4s}
@@ -133,10 +134,10 @@ dialog h2{font-size:34px;margin-bottom:12px}dialog form,dialog .col{display:grid
   <div><h2>Leia e pegue sua cartela</h2></div>
   <div><button id="qr" aria-label="Ampliar o QR Code"></button><p class="code" id="code" style="margin-top:8px"></p></div>
   <div><p id="lastlab" style="margin-bottom:6px">Últimas sorteadas</p><div id="last"></div></div>
-  <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 1.0</p>
+  <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 1.1</p>
  </section>
  <section id="stage"><canvas id="globe" role="img" aria-label="Globo de bingo com bolinhas girando"></canvas><div id="ball" hidden></div></section>
- <section id="right"><p class="big" id="say" aria-live="polite"></p><p id="count"></p><div id="board"></div><p id="winners"></p></section>
+ <section id="right"><p class="big" id="say" aria-live="polite"></p><p id="joke"></p><p id="count"></p><div id="board"></div><p id="winners"></p></section>
  <nav id="bar">
   <button class="go" id="draw">Girar o globo</button>
   <select id="auto" aria-label="Ritmo do sorteio"><option value="0">Sorteio manual</option><option value="6">Automático, 6 s</option><option value="10">Automático, 10 s</option><option value="15">Automático, 15 s</option></select>
@@ -150,7 +151,7 @@ dialog h2{font-size:34px;margin-bottom:12px}dialog form,dialog .col{display:grid
  <label><span class="lab">Código que aparece na cartela</span><input id="cid" maxlength="4" autocomplete="off" autocapitalize="characters" style="font-size:28px;text-transform:uppercase"></label>
  <label><span class="lab">Nome do jogador (opcional)</span><input id="cname" maxlength="30" autocomplete="off"></label>
  <button class="go">Conferir</button></form><p id="cmsg" role="alert" style="margin:12px 0"></p><div class="mini" id="cmini"></div><button data-x style="margin-top:14px">Voltar ao jogo</button></dialog>
-<dialog id="d-menu"><h2>Partida</h2><div class="col"><p class="lab" style="margin:0">Cor do fundo</p><div class="sw" data-sw="m"></div><button id="same">Recomeçar com as mesmas cartelas</button><button id="new">Montar outra partida</button><button data-x style="background:var(--soft);color:var(--ink)">Voltar ao jogo</button></div></dialog>
+<dialog id="d-menu"><h2>Partida</h2><div class="col"><p class="lab" style="margin:0">Cor do fundo</p><div class="sw" data-sw="m"></div><button id="jk"></button><button id="same">Recomeçar com as mesmas cartelas</button><button id="new">Montar outra partida</button><button data-x style="background:var(--soft);color:var(--ink)">Voltar ao jogo</button></div></dialog>
 <div id="win" hidden><p class="big" id="wt">BINGO!</p><p id="wn"></p><button class="go" id="wx">Continuar</button></div>
 <canvas id="conf" hidden></canvas>
 
@@ -172,7 +173,7 @@ dialog h2{font-size:34px;margin-bottom:12px}dialog form,dialog .col{display:grid
  <div id="pb" hidden role="status"><p class="big">BINGO!</p><p id="pbt"></p></div>
  <p id="ptip">Quando sair na TV, toque na casa para marcar. Tocou errado? Toque de novo.</p>
  <footer><button id="clr">Limpar marcas</button><button id="swap">Trocar cartela</button></footer>
- <p class="by" style="text-align:center">Desenvolvimento: Sidnei de Almeida · Versão 1.0</p>
+ <p class="by" style="text-align:center">Desenvolvimento: Sidnei de Almeida · Versão 1.1</p>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
@@ -193,7 +194,274 @@ biblia:['Bíblia','Adão|Adam,Eva|Eve,Noé|Noah,Abraão|Abraham,Sara|Sarah,Isaqu
 natal:['Natal','Jesus|Jesus,Maria|Mary,José|Joseph,Manjedoura|Manger,Belém|Bethlehem,Estrela|Star,Anjo|Angel,Pastores|Shepherds,Magos|Wise men,Ouro|Gold,Incenso|Incense,Mirra|Myrrh,Camelo|Camel,Ovelha|Sheep,Família|Family,Presente|Gift,Árvore|Tree,Sino|Bell,Vela|Candle,Laço|Bow,Luzes|Lights,Guirlanda|Wreath,Ceia|Supper,Panetone|Panettone,Rabanada|French toast,Nozes|Nuts,Cartão|Card,Coral|Choir,Música|Music,Neve|Snow,Rena|Reindeer,Trenó|Sleigh,Meia|Stocking,Abraço|Hug,Paz|Peace,Amor|Love'],
 casa:['Casa','Mesa|Table,Cadeira|Chair,Sofá|Sofa,Cama|Bed,Porta|Door,Janela|Window,Espelho|Mirror,Tapete|Rug,Cortina|Curtain,Lâmpada|Lamp,Relógio|Clock,Quadro|Picture,Fogão|Stove,Geladeira|Fridge,Panela|Pot,Prato|Plate,Copo|Glass,Xícara|Cup,Garfo|Fork,Faca|Knife,Colher|Spoon,Toalha|Towel,Sabonete|Soap,Escova|Brush,Chuveiro|Shower,Travesseiro|Pillow,Cobertor|Blanket,Vassoura|Broom,Balde|Bucket,Chave|Key,Telhado|Roof,Parede|Wall,Escada|Stairs,Jardim|Garden,Garagem|Garage,Televisão|Television']};
 for(const k in THEMES)THEMES[k][1]=THEMES[k][1].split(',').map(x=>x.split('|'));
-const CALL={1:'Começou o jogo!',7:'O número da perfeição!',10:'A camisa dez!',11:'Um atrás do outro!',12:'Uma dúzia!',15:'Quinze, debutante!',22:'Dois patinhos na lagoa!',33:'A idade de Cristo!',45:'Fim do primeiro tempo!',50:'Meio século!',66:'Os livros da Bíblia!',90:'Fim de jogo!',100:'Chegou no cem!'};
+/* ---------- piadinhas: uma por linha, é só editar ---------- */
+// JOKES[0] é a do número 1, e assim por diante até 100
+const JOKES=[
+"Começou o jogo! Quem piscou já perdeu!",
+"Dois é bom, três já quer repetir a sobremesa!",
+"Três! Igual fila de banco: três caixas e só um atendendo!",
+"Quatro! As patas da mesa que sempre fica bamba!",
+"Cinco! Bate aqui! Agora solta, que eu preciso sortear!",
+"Meia dúzia! A outra metade alguém já comeu!",
+"Sete! O gato acaba de conferir quantas vidas sobraram!",
+"Oito! O biscoito deitou e virou infinito!",
+"Nove! Quase dez, igual às minhas notas na escola. Mentira!",
+"A camisa dez! E tem gente aqui no banco de reservas!",
+"Onze! Um atrás do outro, igual fila do almoço!",
+"Uma dúzia! De ovos ou de desculpas para não lavar a louça?",
+"Treze! Azar só de quem não tem na cartela!",
+"Catorze ou quatorze? Enquanto vocês discutem, eu sorteio!",
+"Quinze! Já quer festa, valsa e bolo de três andares!",
+"Dezesseis! Já se acha adulto, mas ainda pede dinheiro para o lanche!",
+"Dezessete! Metade de trinta e quatro. Pode conferir, eu espero!",
+"Dezoito! Já pode dirigir, mas a chave o pai não empresta!",
+"Dezenove! Quase vinte e já reclamando das costas!",
+"Vinte! Vinte ver ganhar esse bingo!",
+"Vinte e um! Quem está com sorte levanta a mão! Agora abaixa, que atrapalha a TV!",
+"Dois patinhos na lagoa! E um deles está sem cartela!",
+"Vinte e três! Uma hora antes da meia-noite, e ninguém quer ir embora!",
+"Vinte e quatro horas no ar, igual ao grupo da família!",
+"Vinte e cinco! Um quarto de cem, e sem banheiro!",
+"Vinte e seis! Esse estava escondido no fundo do globo, tirando um cochilo!",
+"Vinte e sete! Três vezes nove. A professora ficaria orgulhosa!",
+"Vinte e oito! Fevereiro passou aqui e mandou um abraço!",
+"Vinte e nove! Fevereiro de novo, agora com hora extra!",
+"Trinta! A idade em que dormir cedo vira programa bom!",
+"Trinta e um! Fim do mês: o salário já foi, só ficou a esperança do bingo!",
+"Trinta e dois! Todos os dentes, para sorrir quando ganhar!",
+"Trinta e três! Diga trinta e três, respire fundo e marque a cartela!",
+"Trinta e quatro! Tamanho do sapato e do susto!",
+"Trinta e cinco! Graus na sombra. Alguém liga o ventilador!",
+"Trinta e seis! Três dúzias! Isso já é granja!",
+"Trinta e sete! Quase febre! É a febre do bingo!",
+"Trinta e oito! Agora é febre mesmo, toma um copo d'água!",
+"Trinta e nove! Vai fazer trinta e nove pela quinta vez!",
+"Quarenta! Quem tem, fala que tem trinta e nove!",
+"Quarenta e um! Pé grande! Não pisa na cartela do vizinho!",
+"Quarenta e dois! Quilômetros da maratona. Eu canso só de falar!",
+"Quarenta e três! Não rimou, mas pode marcar outra vez!",
+"Quarenta e quatro! Dois iguaizinhos, até a mãe confunde!",
+"Quarenta e cinco! Fim do primeiro tempo! Pode atacar o lanche!",
+"Quarenta e seis! Acréscimos! O juiz está enrolando!",
+"Quarenta e sete! Tem alguém aí torcendo o nariz, eu vi!",
+"Quarenta e oito! Horas que dura a bateria do celular da vó!",
+"Quarenta e nove! Sete vezes sete! Alguém contou nos dedos do pé!",
+"Meio século! Com corpinho de quarenta e nove!",
+"Cinquenta e um! Esse chegou atrasado e culpou o trânsito!",
+"Cinquenta e dois! As semanas do ano em que a dieta começa na segunda!",
+"Cinquenta e três! Quem não tem, disfarça e toma um gole de suco!",
+"Cinquenta e quatro! Seis vezes nove. Essa ninguém sabia de cabeça!",
+"Cinquenta e cinco! Dupla de cinco: dá aqui os dois braços!",
+"Cinquenta e seis! Bem na hora em que alguém foi ao banheiro!",
+"Cinquenta e sete! Escutei um suspiro vindo do sofá!",
+"Cinquenta e oito! Aperta os olhos ou busca os óculos!",
+"Cinquenta e nove! O segundo mais demorado do micro-ondas!",
+"Sessenta! Vaga preferencial e respeito, por favor!",
+"Sessenta e um! Já pode furar fila, com toda a razão!",
+"Sessenta e dois! Esse girou tanto que saiu tonto!",
+"Sessenta e três! Sentou, marcou e perdeu a vez... Não perdeu, não!",
+"Sessenta e quatro! As casas do xadrez. Mas aqui é bingo, foco!",
+"Sessenta e cinco! Quem gritar bingo errado lava a louça!",
+"Meia meia! Um par completo, coisa rara na gaveta!",
+"Sessenta e sete! Tem gente já ensaiando o grito!",
+"Sessenta e oito! Falta um para quê? Para nada, segue o jogo!",
+"Sessenta e nove! De ponta-cabeça dá no mesmo, nem adianta virar a TV!",
+"Setenta! Com energia de vinte e joelho de setenta!",
+"Setenta e um! Olha o vizinho conferindo a sua cartela!",
+"Setenta e dois! Seis dúzias! Quem vai fazer tanto omelete?",
+"Setenta e três! Alguém comemorou baixinho ali no canto!",
+"Setenta e quatro! Esse é tímido, quase não quis sair!",
+"Setenta e cinco! No bingo antigo, aqui acabava o globo!",
+"Setenta e seis! Quem está quieto demais está por uma!",
+"Setenta e sete! Dois machadinhos! Sai da frente da lenha!",
+"Setenta e oito! Rotação de disco. Quem riu, entregou a idade!",
+"Setenta e nove! Quase oitenta, mas não conta para ninguém!",
+"Oitenta! O limite de velocidade. Marca devagar!",
+"Oitenta e um! Nove vezes nove! Acabou a tabuada, pode respirar!",
+"Oitenta e dois! Tem cartela aí tão vazia que dá eco!",
+"Oitenta e três! Esse veio de Uber!",
+"Oitenta e quatro! Sete dúzias. Chega de ovo, gente!",
+"Oitenta e cinco! O bolo sumiu da mesa e ninguém sabe quem foi!",
+"Oitenta e seis! Paciência! A sorte está procurando vaga para estacionar!",
+"Oitenta e sete! Já vi gente fazendo figa com o pé!",
+"Oitenta e oito! Dois bonecos de neve derretendo em Cuiabá!",
+"Oitenta e nove! Falta um para o vovô chegar!",
+"Noventa! O vovô chegou e já perguntou do almoço!",
+"Noventa e um! Vovó chegou junto, reclamando do vovô!",
+"Noventa e dois! Esse estava preso no fundo, eu até ouvi baterem!",
+"Noventa e três! Quem não marcou nada hoje ganha um abraço!",
+"Noventa e quatro! Tem gente soprando a cartela para dar sorte!",
+"Noventa e cinco! Tão perto do cem e tão longe do bingo!",
+"Noventa e seis! Respira! É só um jogo... Mentira, é guerra!",
+"Noventa e sete! Quem está por uma, faz cara de paisagem!",
+"Noventa e oito! Por cento de bateria e zero por cento de sorte!",
+"Noventa e nove! Noventa e nove centavos: a loja nunca devolve o um!",
+"Cem! Cem palavras! Quer dizer, só uma: marca!"
+];
+const WJOKES={
+"Cachorro": "Quem soltou os cachorros? Marca logo!",
+"Gato": "Subiu no telhado e levou a cartela junto!",
+"Cavalo": "Tirou o cavalinho da chuva e veio jogar!",
+"Vaca": "Foi para o brejo, mas voltou para o bingo!",
+"Porco": "Torce o rabo quem não tem essa!",
+"Galinha": "Atravessou a rua só para ver quem ganha!",
+"Pato": "Quem não marcou paga o pato!",
+"Ovelha": "Méééé marca essa!",
+"Cabra": "Cabra bom de bingo!",
+"Coelho": "Desse mato saiu coelho!",
+"Leão": "O rei da selva e do imposto de renda!",
+"Elefante": "Esse nunca esquece de marcar!",
+"Girafa": "Consegue ver a cartela de todo mundo!",
+"Zebra": "Deu zebra no bingo!",
+"Macaco": "Cada macaco na sua cartela!",
+"Urso": "Abraço de urso em quem marcou!",
+"Lobo": "Soprou, soprou e a cartela voou!",
+"Onça": "Amiga da onça é quem não avisa que saiu!",
+"Coruja": "Mãe coruja já marcou para o filho!",
+"Peixe": "Quem não tem, fica boiando!",
+"Baleia": "Essa não coube no globo, deu trabalho!",
+"Tubarão": "Tã nã... tã nã... tã nã!",
+"Tartaruga": "Saiu cedinho para chegar agora!",
+"Jacaré": "Bobeou, virou bolsa!",
+"Cobra": "Essa saiu rastejando!",
+"Sapo": "Engole o sapo quem não marcou!",
+"Abelha": "Faz bzzz e marca!",
+"Formiga": "Já carregou metade do lanche!",
+"Aranha": "Conferiu a cartela com oito olhos!",
+"Arroz": "E o feijão ficou com ciúme!",
+"Feijão": "Cuidado com o barulho depois!",
+"Pão": "Pão, pão, queijo, queijo, bingo, bingo!",
+"Queijo": "O rato já marcou!",
+"Leite": "Não adianta chorar por ele derramado!",
+"Ovo": "Essa cartela está mais vazia que casca!",
+"Bolo": "Quem perder não ganha fatia. Brincadeira!",
+"Sorvete": "Marca rápido que está derretendo!",
+"Chocolate": "A dieta começa na segunda!",
+"Mel": "Grudou no globo, quase não saiu!",
+"Sopa": "Dar sopa para o azar, não!",
+"Salada": "Ninguém comemorou... por que será?",
+"Pizza": "Tudo acaba em pizza!",
+"Batata": "Batata! Eu sabia que ia sair!",
+"Cebola": "Já tem gente chorando!",
+"Banana": "A preço de banana, pode marcar!",
+"Laranja": "Metade da laranja procura a outra na cartela!",
+"Manga": "Com leite pode, a vó é que não sabia!",
+"Abacaxi": "Quem não tem, descasca!",
+"Melancia": "Pendura no pescoço e aparece!",
+"Limão": "Faça uma limonada com essa cartela!",
+"Coco": "Quem tem coco, bate palma!",
+"Pipoca": "Pula, pula e marca!",
+"Água": "Beba, que faz calor!",
+"Biscoito": "Ou bolacha? Não vamos brigar agora!",
+"Adão": "O primeiro a chegar, sem fila nenhuma!",
+"Eva": "Nunca reclamou da sogra!",
+"Noé": "Entrou de dois em dois, mas aqui é uma cartela por pessoa!",
+"Sansão": "Não deixa ninguém cortar o seu cabelo!",
+"Golias": "Tamanho não ganha bingo!",
+"Jonas": "Esse foi por água abaixo, mas voltou!",
+"Jó": "Haja paciência com essa cartela!",
+"Salomão": "Sábio é quem já marcou!",
+"Moisés": "Abre caminho que ele vai passar!",
+"Davi": "Pequeno, mas bom de mira!",
+"Daniel": "Dormiu com os leões e nem roncou!",
+"Josué": "Dá sete voltas no sofá para dar sorte!",
+"Arca": "Cabe todo mundo, menos o pernilongo, por favor!",
+"Arco-íris": "Sete cores e nenhuma cartela completa!",
+"Camelo": "Estacionou em fila dupla!",
+"Presente": "Se for meia de novo, eu devolvo!",
+"Árvore": "O gato já está de olho!",
+"Sino": "Acorda, vizinho! Blém, blém!",
+"Vela": "Não segura vela, segura a cartela!",
+"Luzes": "Metade nunca acende!",
+"Ceia": "Quem perder lava a louça!",
+"Panetone": "Com uva-passa! Vai começar a briga!",
+"Rabanada": "Só mais uma... foi a oitava!",
+"Nozes": "Alguém achou o quebra-nozes?",
+"Neve": "Em Cuiabá? Só se for no congelador!",
+"Rena": "Veio voando para não perder o sorteio!",
+"Trenó": "Sem placa e sem seguro!",
+"Meia": "A outra sumiu na máquina de lavar!",
+"Abraço": "Pode dar um em quem está do lado!",
+"Laço": "Vinte minutos fazendo, dois segundos rasgando!",
+"Cadeira": "Levantou, perdeu o lugar!",
+"Sofá": "O controle remoto está lá dentro!",
+"Cama": "Já tem gente pensando nela!",
+"Porta": "Fecha, que o ar está ligado!",
+"Janela": "Vizinha já sabe quem está ganhando!",
+"Espelho": "Espelho meu, quem vai ganhar? Eu!",
+"Tapete": "Não vale esconder a cartela embaixo!",
+"Relógio": "Marca! O relógio marca, e você?",
+"Geladeira": "Abriu, olhou, fechou e nada mudou!",
+"Panela": "Cada panela com a sua tampa!",
+"Garfo": "Esse furou o globo!",
+"Colher": "Em briga de bingo ninguém mete!",
+"Toalha": "Molhada em cima da cama, não!",
+"Chuveiro": "Aqui todo mundo é cantor!",
+"Travesseiro": "O melhor amigo depois do almoço!",
+"Vassoura": "Não vale atrás da porta para mandar visita embora!",
+"Balde": "Um balde de água fria em quem não tem!",
+"Chave": "Estava no bolso o tempo todo!",
+"Escada": "Sobe a sorte, desce o azar!",
+"Garagem": "Só não cabe o carro!",
+"Televisão": "Sai da frente, você não é de vidro!"
+};
+const ANY=[
+"Se você não tem essa, faz cara de quem tem!",
+"Alguém ali comemorou antes da hora!",
+"Essa saiu quentinha do globo!",
+"Pode marcar, é de graça!",
+"Ouvi um suspiro ou foi o ventilador?",
+"O vizinho já marcou. E você?",
+"Quem está quieto demais está por uma!",
+"Não vale chorar na cartela, borra tudo!"
+];
+const RIDDLES=[
+"O que o tomate foi fazer no banco? Tirar extrato!",
+"Por que o livro de matemática estava triste? Tinha muitos problemas!",
+"O que o zero disse para o oito? Belo cinto!",
+"Qual é o cúmulo da rapidez? Dar a volta na mesa e se encontrar!",
+"O que a impressora disse para a outra? Essa folha é sua ou é impressão minha?",
+"Por que a planta não fala? Porque ainda é mudinha!",
+"Qual é a fruta que anda de trem? O kiwiii!",
+"O que o pato disse para a pata? Vem quá!",
+"Por que o jacaré tirou o filho da escola? Porque ele réptil de ano!",
+"O que é um pontinho amarelo na limusine? Um milhonário!",
+"O que o cavalo foi fazer no orelhão? Passar um trote!",
+"Qual é o rei dos queijos? O reiqueijão!",
+"Por que o elefante não usa computador? Tem medo do mouse!",
+"O que a parede disse para a outra? Te encontro no canto!",
+"Qual é o animal que não vale mais nada? O javali!",
+"Por que o esqueleto não foi à festa? Não tinha corpo para isso!",
+"Qual é o peixe que caiu do quinto andar? O aaaaah-tum!"
+];
+const SUSP=[
+"Que rufem os tambores...",
+"Segura o coração...",
+"Mexe, mexe, mexe...",
+"Quem está por uma, respira...",
+"Cruza os dedos... e os dos pés...",
+"Silêncio no sofá...",
+"Vai sair, vai sair...",
+"Se não for a sua, é a próxima...",
+"Roda, globinho, roda...",
+"A sorte está se arrumando..."
+];
+const NOPE=[
+"Alarme falso! Quem gritou lava a louça!",
+"Calma, apressadinho! Ainda não!",
+"Quase! Só faltou... o bingo!",
+"O grito foi nota dez. A cartela, nem tanto!",
+"Senta que ainda tem jogo!"
+];
+const YEAH=[
+"Os outros podem começar a chorar!",
+"Agora vai ficar um mês contando essa história!",
+"Pode dar entrevista!",
+"Alguém confere se não foi marmelada!",
+"Aplausos, que o cachê é baixo!"
+];
+// temas em que a palavra sai sem brincadeira
+const SOLEMN=['Jesus','Cruz','Oração','Fé','Milagre','Céu','Anjo','Templo','Maria','José','Pastor','Manjedoura'];
 const COL=['#e4572e','#1769d2','#1f9d55','#8b3fc4','#e0218a'];
 const RULES={l:'uma linha',c:'a cartela cheia',a:'linha e depois cartela cheia'};
 const MODES={n:'Números',p:'Palavras em português',e:'Palavras em inglês',b:'Inglês com tradução'};
@@ -203,6 +471,7 @@ const AB='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 function rng(s){let h=1779033703^s.length;for(const c of s){h=Math.imul(h^c.charCodeAt(0),3432918353);h=h<<13|h>>>19}
  return()=>{h=h+0x6D2B79F5|0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const shuffle=(a,r)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const decks=new Map(),oneOf=a=>{let d=decks.get(a);if(!d?.length)decks.set(a,d=shuffle(a,Math.random));return d.pop()};
 const secure=()=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296;
 const newId=()=>Array.from({length:4},()=>AB[Math.floor(secure()*AB.length)]).join('');
 const encode=c=>[c.mode,c.val,c.pool,c.cells,c.rule,c.seed].join('-');
@@ -269,7 +538,7 @@ function qrSVG(t){try{const q=qrcode(0,'M');q.addData(t);q.make();const n=q.getM
 function drawCode(){const code=full(G.c);$('qr').innerHTML=$('bigqr').innerHTML=$('lqrc').innerHTML=qrSVG(BASE+'#jogo-'+code);document.querySelectorAll('.code').forEach(e=>e.textContent='Código: '+encode(G.c))}
 function openLobby(){drawCode();show('lobby');const c=G.c;$('linfo').textContent=c.mode==='n'?`Números de 1 a ${c.pool}`:`${c.pool} palavras: ${THEMES[c.val][0]}`;$('lrule').textContent=(c.mode==='n'?'':MODES[c.mode]+'. ')+`Cartela com ${c.cells} casas. Ganha ${RULES[c.rule]}.`}
 $('start').onclick=()=>{tone(523,0,.2);openTV();draw()};$('lback').onclick=()=>{openHome();$('d-setup').showModal()};
-function openTV(){IT=items(G.c);show('tv');drawCode();
+function openTV(){cur.i=-1;IT=items(G.c);show('tv');drawCode();
  const w=G.c.mode!=='n';$('board').className=w?'w':'';$('last').className=w?'w':'';$('board').innerHTML=IT.map(x=>`<i>${esc(x.t)}</i>`).join('');fillGlobe();paint();size();}
 const label=()=>G.phase==='l'?'uma linha':'a cartela cheia';
 function paint(){const d=G.drawn,l=d.at(-1),B=$('board').children;
@@ -278,18 +547,25 @@ function paint(){const d=G.drawn,l=d.at(-1),B=$('board').children;
  $('last').innerHTML=d.slice(0,-1).slice(-(G.c.mode==='n'?6:4)).reverse().map(i=>G.c.mode==='n'?ballHTML(i,IT[i].t):`<div class="t">${esc(IT[i].t)}</div>`).join('');$('lastlab').hidden=d.length<2;
  $('winners').textContent=G.wins.length?'Ganhadores: '+G.wins.join(', '):'';
  $('draw').disabled=busy||d.length>=IT.length;$('again').disabled=l==null;
+ $('joke').textContent=l==null||busy?'':jokeFor(l);
  if(l==null){$('ball').hidden=true;$('say').textContent='Todo mundo com a cartela na mão?'}else if(!busy){$('ball').hidden=false;$('ball').innerHTML=ballHTML(l,IT[l].t,fit(IT[l].t,40)+'cqh');$('say').textContent=caption(l)}
  $('voice').textContent=voiceOn?'Som ligado':'Som desligado'}
-const caption=i=>{const x=IT[i];return G.c.mode==='n'?(CALL[x.t]||'Número '+x.t+'!'):G.c.mode==='b'?`${x.en} = ${x.pt}`:x.t+'!'};
-function narrate(i){const x=IT[i],m=G.c.mode;
- if(m==='n'){const p=[['Número '+x.t+'!','pt-BR']];if(CALL[x.t])p.push([CALL[x.t],'pt-BR']);else if(x.t.length===2)p.push([[...x.t].join(', ')+'.','pt-BR']);speak(p)}
- else if(m==='p')speak([[x.pt+'!','pt-BR'],[x.pt+'.','pt-BR']]);
- else speak([[x.en+'!','en-US'],[x.en+'.','en-US'],...(m==='b'?[[x.pt+'.','pt-BR']]:[])])}
-function draw(){if(busy||!G||G.drawn.length>=IT.length)return;clearTimeout(timer);busy=true;spin=1;$('ball').hidden=true;$('draw').disabled=true;$('say').textContent='Que rufem os tambores...';$('say').classList.add('sus');$('stage').classList.add('sus');synth?.cancel();
+const caption=i=>{const x=IT[i];return G.c.mode==='n'?'Número '+x.t+'!':G.c.mode==='b'?`${x.en} = ${x.pt}`:x.t+'!'};
+let jokesOn=store.get('jokes')!==false,cur={i:-1,t:''};
+// a cada 7 sorteios, uma piada rápida no lugar da graça do número
+function jokeFor(i){if(!jokesOn)return'';if(cur.i===i)return cur.t;const x=IT[i],n=G.drawn.length;
+ const t=G.c.mode!=='n'&&SOLEMN.includes(x.pt)?'':n%7===0?oneOf(RIDDLES):G.c.mode==='n'?JOKES[i]:WJOKES[x.pt]||oneOf(ANY);cur={i,t};return t}
+function narrate(i){const x=IT[i],m=G.c.mode,j=jokeFor(i),p=m==='n'?[['Número '+x.t+'!','pt-BR']]:m==='p'?[[x.pt+'!','pt-BR'],[x.pt+'.','pt-BR']]:[[x.en+'!','en-US'],[x.en+'.','en-US'],...(m==='b'?[[x.pt+'.','pt-BR']]:[])];
+ if(m==='n'&&x.t.length===2&&!(j&&j===JOKES[i]))p.push([[...x.t].join(', ')+'.','pt-BR']);
+ if(j)for(const q of j.split(/(?<=\?) /))p.push([q,'pt-BR']);speak(p)}
+$('jk').onclick=()=>{jokesOn=!jokesOn;store.set('jokes',jokesOn);cur.i=-1;jkLabel();paint()};
+const jkLabel=()=>$('jk').textContent=jokesOn?'Piadinhas ligadas':'Piadinhas desligadas';jkLabel();
+function draw(){if(busy||!G||G.drawn.length>=IT.length)return;clearTimeout(timer);busy=true;spin=1;$('ball').hidden=true;$('draw').disabled=true;$('joke').textContent='';$('say').textContent=jokesOn?oneOf(SUSP):'Girando o globo...';$('say').classList.add('sus');$('stage').classList.add('sus');synth?.cancel();
  const D=calm?.8:3.4;tone(90,0,.05,.01);suspense(D);
  const g=G;setTimeout(()=>{busy=false;spin=0;$('say').classList.remove('sus');$('stage').classList.remove('sus');if(g!==G)return;const left=IT.map((_,i)=>i).filter(i=>!G.drawn.includes(i)),i=left[Math.floor(secure()*left.length)];G.drawn.push(i);save();dropBall(i);paint();
-  const b=$('ball');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');reveal();burst=calm?0:1;setTimeout(()=>{if(g===G&&G.drawn.at(-1)===i&&!busy)narrate(i)},900);schedule()},D*1000)}
-function schedule(){clearTimeout(timer);const s=+$('auto').value;if(s&&!document.querySelector('dialog[open]')&&$('win').hidden&&!$('tv').hidden&&G.drawn.length<IT.length)timer=setTimeout(draw,s*1000)}
+  const b=$('ball');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');$('joke').classList.remove('pop');void $('joke').offsetWidth;$('joke').classList.add('pop');reveal();burst=calm?0:1;setTimeout(()=>{if(g===G&&G.drawn.at(-1)===i&&!busy)narrate(i)},900);schedule()},D*1000)}
+let waited=0;function autoDraw(){if(synth?.speaking&&waited++<40)timer=setTimeout(autoDraw,300);else draw()} // espera a narração acabar
+function schedule(){clearTimeout(timer);waited=0;const s=+$('auto').value;if(s&&!document.querySelector('dialog[open]')&&$('win').hidden&&!$('tv').hidden&&G.drawn.length<IT.length)timer=setTimeout(autoDraw,s*1000)}
 function stopAuto(){clearTimeout(timer);$('auto').value='0'}
 $('draw').onclick=draw;$('auto').onchange=()=>{if(+$('auto').value&&!busy)draw();else if(!+$('auto').value)clearTimeout(timer)};
 $('again').onclick=()=>narrate(G.drawn.at(-1));
@@ -301,14 +577,14 @@ $('qr').onclick=()=>openD('d-qr');$('menu').onclick=()=>openD('d-menu');
 $('check').onclick=()=>{$('cf').reset();$('cmsg').textContent='';$('cmini').innerHTML='';openD('d-check');$('cid').focus()};
 document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('close',()=>{if(G&&!busy)schedule()}));
-$('same').onclick=()=>{G={c:G.c,drawn:[],wins:[],phase:G.c.rule==='c'?'c':'l'};stopAuto();save();fillGlobe();paint();$('d-menu').close()};
+$('same').onclick=()=>{cur.i=-1;G={c:G.c,drawn:[],wins:[],phase:G.c.rule==='c'?'c':'l'};stopAuto();save();fillGlobe();paint();$('d-menu').close()};
 $('new').onclick=()=>{$('d-menu').close();stopAuto();openHome();$('d-setup').showModal()};
 $('cf').onsubmit=e=>{e.preventDefault();const id=$('cid').value.trim().toUpperCase();if(id.length!==4||[...id].some(c=>!AB.includes(c))){$('cmsg').textContent='O código tem 4 letras ou números, como aparece no alto da cartela.';$('cmini').innerHTML='';return}
  const k=card(G.c,id),s=score(k,v=>G.drawn.includes(v)),ok=G.phase==='l'?s.line:s.full;
  $('cmini').style.gridTemplateColumns=`repeat(${k.n},minmax(0,1fr))`;$('cmini').innerHTML=k.k.map((v,i)=>`<i class="${s.on[i]?'on':''}">${v<0?'Livre':esc(IT[v].t)}</i>`).join('');
- if(!ok){$('cmsg').textContent=`Ainda não. Falta completar ${label()}. As casas amarelas já saíram.`;tone(200,0,.4,.15,'sawtooth');speak([['Ainda não foi dessa vez. O jogo continua!','pt-BR']]);return}
+ if(!ok){$('cmsg').textContent=`Ainda não. Falta completar ${label()}. As casas amarelas já saíram.`;tone(200,0,.4,.15,'sawtooth');speak([[jokesOn?oneOf(NOPE):'Ainda não foi dessa vez. O jogo continua!','pt-BR']]);return}
  const who=$('cname').value.trim()||'Cartela '+id,what=G.phase==='l'?'fez uma linha':'fechou a cartela';if(!G.wins.includes(who))G.wins.push(who);const next=G.c.rule==='a'&&G.phase==='l';if(next)G.phase='c';save();
- $('wn').textContent=`${who} ${what}!`+(next?' Agora vale a cartela cheia.':'');$('win').hidden=false;$('d-check').close();paint();[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i*.14,.3,.16));confetti();speak([[`Bingo! ${who} ${what}! Parabéns!`,'pt-BR']]);$('wx').focus()};
+ $('wn').textContent=`${who} ${what}!`+(next?' Agora vale a cartela cheia.':'');$('win').hidden=false;$('d-check').close();paint();[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i*.14,.3,.16));confetti();speak([[`Bingo! ${who} ${what}! Parabéns!`,'pt-BR'],...(jokesOn?[[oneOf(YEAH),'pt-BR']]:[])]);$('wx').focus()};
 $('wx').onclick=()=>{$('win').hidden=true;$('conf').hidden=true;schedule()};
 function confetti(){if(calm)return;const c=$('conf'),x=c.getContext('2d');c.hidden=false;c.width=innerWidth;c.height=innerHeight;const P=Array.from({length:150},(_,i)=>({x:Math.random()*c.width,y:-Math.random()*c.height,v:3+Math.random()*4,s:8+Math.random()*10,a:Math.random()*6,c:i%3?COL[i%5]:'#ffd12e'}));
  (function f(){if(c.hidden)return;x.clearRect(0,0,c.width,c.height);for(const p of P){p.y+=p.v;p.a+=.08;p.x+=Math.sin(p.a);if(p.y>c.height)p.y=-20;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()}requestAnimationFrame(f)})()}
