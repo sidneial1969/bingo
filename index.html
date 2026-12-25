@@ -62,10 +62,10 @@ fieldset{border:0;padding:0;margin:0}legend,.lab{padding:0;margin-bottom:6px;dis
  <div class="sign" role="img" aria-label="Bingo"></div>
  <h1>Pegue sua cartela e boa sorte!</h1>
  <div class="acts"><button class="go" id="go-setup">Montar partida</button><button class="go" id="go-join" style="background:#fff;box-shadow:0 5px 0 #9aa7c4">Sou jogador</button><button id="resume" hidden>Continuar a partida anterior</button></div>
- <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 2.1</p>
+ <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 2.2</p>
 </main>
 <main id="lobby" hidden>
- <div class="l"><div class="sign" role="img" aria-label="Bingo"></div><h2 id="linfo"></h2><p id="lrule"></p><div class="plays" id="lplay"></div><div class="acts"><button class="go" id="start">Começar o sorteio</button><button id="lback">Mudar a partida</button></div><p class="by">Desenvolvimento: Sidnei de Almeida · Versão 2.1</p></div>
+ <div class="l"><div class="sign" role="img" aria-label="Bingo"></div><h2 id="linfo"></h2><p id="lrule"></p><div class="plays" id="lplay"></div><div class="acts"><button class="go" id="start">Começar o sorteio</button><button id="lback">Mudar a partida</button></div><p class="by">Desenvolvimento: Sidnei de Almeida · Versão 2.2</p></div>
  <div id="lqr"><h2>Leia com o celular e pegue sua cartela</h2><div id="lqrc"></div><p class="code"></p></div>
 </main>
 <dialog id="d-setup">
@@ -142,7 +142,7 @@ dialog h2{font-size:34px;margin-bottom:12px}dialog form,dialog .col{display:grid
   <div><h2>Leia e pegue sua cartela</h2></div>
   <div><button id="qr" aria-label="Ampliar o QR Code"></button><p class="code" id="code" style="margin-top:8px"></p></div>
   <div><p id="lastlab" style="margin-bottom:6px">Últimas sorteadas</p><div id="last"></div></div>
-  <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 2.1</p>
+  <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 2.2</p>
  </section>
  <section id="stage"><canvas id="globe" role="img" aria-label="Globo de bingo com bolinhas girando"></canvas><div id="ball" hidden></div></section>
  <section id="right"><p class="big" id="say" aria-live="polite"></p><p id="joke"></p><p id="count"></p><div id="board"></div><div id="winners"></div><div class="plays" id="plays"></div></section>
@@ -195,7 +195,7 @@ dialog h2{font-size:34px;margin-bottom:12px}dialog form,dialog .col{display:grid
  <div id="pb" hidden role="status"><p class="big">BINGO!</p><p id="pbt"></p></div>
  <p id="ptip" aria-live="polite"></p><p id="prank"></p>
  <footer><button id="clr">Limpar marcas</button><button id="swap">Trocar cartela</button><button id="out">Sair do jogo</button></footer>
- <p class="by" style="text-align:center">Desenvolvimento: Sidnei de Almeida · Versão 2.1</p>
+ <p class="by" style="text-align:center">Desenvolvimento: Sidnei de Almeida · Versão 2.2</p>
 </main>
 
 <main id="bye" hidden>
@@ -204,7 +204,7 @@ dialog h2{font-size:34px;margin-bottom:12px}dialog form,dialog .col{display:grid
  <p id="byet"></p>
  <p>Para entrar de novo, leia o QR Code que está na TV. Você recebe uma cartela nova.</p>
  <button id="back">Saí sem querer, voltar à minha cartela</button>
- <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 2.1</p>
+ <p class="by">Desenvolvimento: Sidnei de Almeida · Versão 2.2</p>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
@@ -565,16 +565,16 @@ document.querySelectorAll('.sign').forEach(e=>{let h='<div class="in">'+[...'BIN
 $('go-setup').onclick=()=>$('d-setup').showModal();$('go-join').onclick=()=>$('d-join').showModal();
 
 /* ---------- ligação TV <-> celulares ----------
-   Usa três servidores públicos de mensagens ao mesmo tempo: basta um funcionar. O primeiro usa a porta 443, que qualquer Wi-Fi libera.
+   Usa três servidores públicos de mensagens ao mesmo tempo: basta um funcionar. O último usa a porta 443, que os Wi-Fi costumam liberar (usuário e senha públicos do próprio serviço).
    Tudo vai criptografado com uma chave tirada do código da partida: só quem tem o QR Code lê. */
-const BROKERS=self.BINGO_BROKERS||['wss://mqtt.eclipseprojects.io:443/mqtt','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+const BROKERS=self.BINGO_BROKERS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt',['wss://public.cloud.shiftr.io:443',{username:'public',password:'public'}]];
 const enc=new TextEncoder(),b64=u=>btoa(String.fromCharCode(...u)),un64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
 let net=null;const isUp=()=>!!net?.cl.some(x=>x.connected);
 async function keysOf(c){const raw=await crypto.subtle.importKey('raw',enc.encode('bingo:'+encode(c)),'PBKDF2',false,['deriveBits']),b=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode('sala-bingo-tv'),iterations:150000},raw,384));
  return{key:await crypto.subtle.importKey('raw',b.slice(0,32),'AES-GCM',false,['encrypt','decrypt']),room:'bingotv/'+[...b.slice(32)].map(x=>x.toString(16).padStart(2,'0')).join('')}}
 async function connect(c,host,on){hang(net);const my=net={c,host,cl:[],t0:Date.now()};on.up();if(!self.mqtt||!crypto.subtle)return;
  try{Object.assign(my,await keysOf(c))}catch{return}if(net!==my)return;
- for(const u of BROKERS)try{const x=mqtt.connect(u,{clientId:'bingo_'+newId(12),clean:true,keepalive:25,reconnectPeriod:3000,connectTimeout:9000});my.cl.push(x);
+ for(const b of BROKERS)try{const[u,o]=[].concat(b),x=mqtt.connect(u,{...o,clientId:'bingo_'+newId(12),clean:true,keepalive:25,reconnectPeriod:3000,connectTimeout:9000});my.cl.push(x);
   x.on('connect',()=>{x.subscribe(my.room+(host?'/j':'/h'),()=>net===my&&on.up(true))});x.on('close',()=>net===my&&on.up());x.on('error',()=>{});
   x.on('message',async(t,p)=>{try{const d=un64(p.toString()),o=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},my.key,d.slice(12))));if(net===my)on.msg(o)}catch{}})}catch{}}
 async function send(o,n=net){if(!n?.key||!n.cl.some(x=>x.connected))return;try{const iv=crypto.getRandomValues(new Uint8Array(12)),d=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},n.key,enc.encode(JSON.stringify(o)))),u=new Uint8Array(12+d.length);u.set(iv);u.set(d,12);const m=b64(u);
